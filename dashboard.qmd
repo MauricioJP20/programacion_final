@@ -1,0 +1,8 @@
+---
+title: "Dashboard - EDA de Laptops en Amazon"
+author: "Mauricio Jurado"
+format:
+  dashboard:
+    orientation: rows
+    theme: cosmo
+---
