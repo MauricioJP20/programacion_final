@@ -34,8 +34,6 @@ df_raw <- read_csv("datos crudos/amazon_laptop_prices_v01.csv")
 
 head(df_raw)
 
-glimpse(df_raw)
-
 ```
 ##Selección de columnas 
 
@@ -54,5 +52,5 @@ df_sel <- df_raw |>
     price
   )
 
-glimpse(df_sel)
+head(df_sel)
 ```
