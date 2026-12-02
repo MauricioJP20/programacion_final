@@ -171,5 +171,38 @@ kable(tabla_frecuencias, digits = 2, caption = "Tabla de Frecuencias Agrupadas -
 
 ```
 
+## Histograma detallado de price
+
+```{r}
+#| label: frecuencias-sturges
+#| fig-width: 9
+#| fig-height: 4.5
+
+ggplot(df, aes(x = price)) +
+  geom_histogram(breaks = cortes, fill = "#375a7f", color = "#222222") +
+  geom_vline(aes(xintercept = median(price), color = "Mediana"), linewidth = 1, linetype = "dashed") +
+  geom_vline(aes(xintercept = mean(price), color = "Media"), linewidth = 1) +
+  scale_color_manual(name = "Referencia", values = c("Mediana" = "#00bc8c", "Media" = "#f39c12")) +
+  labs(
+    title = "Distribución de Precios de Laptops en Amazon (Intervalos de Sturges)",
+    x = "Precio (USD)",
+    y = "Cantidad de equipos"
+  ) +
+  tema_eda
+```
+## Correlaciones 
+
+Se evalua que componentes influyen mas en el precio
+
+```{r}
+#| label: analisis-bivariado
+#| fig-width: 9
+#| fig-height: 4.5
+
+matriz_cor <- cor(df) |> round(3)
+kable(matriz_cor, caption = "Matriz de Correlación de Pearson")
+```
+
+
 
 
