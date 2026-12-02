@@ -52,3 +52,17 @@ list(
   value = median(dataset$ram)
 )
 ```
+
+## Row {height=80%}
+
+### Column {width=60%}
+
+```{r}
+#| title: "Distribución del Precio (USD)"
+p_precio <- ggplot(dataset, aes(x = price)) +
+  geom_histogram(bins = 15, fill = "steelblue", color = "black") +
+  labs(x = "Precio (USD)", y = "Frecuencia") +
+  theme_minimal()
+
+ggplotly(p_precio)
+```
