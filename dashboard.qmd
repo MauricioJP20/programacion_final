@@ -43,3 +43,12 @@ list(
   value = round(median(dataset$price), 2)
 )
 ```
+```{r}
+#| content: valuebox
+#| title: "RAM mediana (GB)"
+list(
+  icon = "memory",
+  color = "info",
+  value = median(dataset$ram)
+)
+```
