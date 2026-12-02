@@ -5,14 +5,16 @@ format: html
 editor: visual
 --- 
 
-##Descarga
+## Descarga
+
 este bloque descarga el .zip del repo MATE, pero antes crea los directorios de destino
 ```{r}
 dir.create("datos crudos", recursive = TRUE, showWarnings = FALSE)
 download.file("https://github.com/MauricioJP20/MAte/raw/main/archive.zip", destfile = "datos crudos/archive.zip", mode = "wb")
 
 ```
-##Descomprimir el .zip
+## Descomprimir el .zip
+
 se utiliza unzip y se guarda el archivo con exdir en la carpeta datos crudos
 ```{r}
 archivos <- unzip("datos crudos/archive.zip", exdir = "datos crudos")
@@ -20,7 +22,7 @@ archivos
 ```
 
 
-##Carga y exploración 
+## Carga y exploración 
 
 se carga el archivo con read_csv() de tydiverse, se se ven los tipos de datos y valores faltantes
 
@@ -35,7 +37,7 @@ df_raw <- read_csv("datos crudos/amazon_laptop_prices_v01.csv")
 head(df_raw)
 
 ```
-##Selección de columnas 
+## Selección de columnas 
 
 Para el análisis se eligen 7 variables de interés (`screen size`, `harddisk`, `ram`, `graphics`, `cpu speed`, `rating` y `price`), esto mediante select().
 
@@ -54,3 +56,31 @@ df_sel <- df_raw |>
 
 head(df_sel)
 ```
+## Binarización de la variable "graphics"
+
+Se transforma la variable "graphics" a binario  para facilitar su uso en el análisis estadístico.
+
+0: Integrated
+1: Dedicated
+
+case_when(), str_to_lower() y str_squish() para evitar errores por mayúsculas o espacios, ademas de preservar los valores NA.
+
+```{r}
+#| label: binarizacion-graphics
+df_sel |> count(graphics)
+
+
+df_limpio <- df_sel |>
+  mutate(
+    graphics = case_when(
+      str_to_lower(str_squish(graphics)) == "integrated" ~ 0L,
+      str_to_lower(str_squish(graphics)) == "dedicated" ~ 1L,
+      TRUE ~ NA_integer_
+    )
+  )
+
+df_limpio |> count(graphics)
+head(df_limpio)
+```
+
+
