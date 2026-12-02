@@ -4,8 +4,9 @@ Mauricio Jurado - Programación orientada a análisis de datos - Ana Laura Diedr
 Analisis y creacion de dashboard en base a dataset amazon laptop prices
 
 Objetivos: 
-  - Crear notebook quarto con código R y tidyverse para limpieza
-  - Justificar decisiones de limpieza en celdas de texto
+  - Crear notebook quarto con código R y tidyverse para limpieza (hecho 2/12/26 04:53)
+  - Justificar decisiones de limpieza en celdas de texto (hecho 2/12/26 04:53)
+      - observaciones: Se limpiaron todos los NA con promedios o moda segun corresponda, y se borraron mas de 1000 filas duplicadas
   - Crear dashboard que contenga estadistica descriptiva y explicación por variable
   - Generar informe EDA
   - Incorporar aprendizajes de taller de Betsy
