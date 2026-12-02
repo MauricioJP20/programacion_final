@@ -245,3 +245,10 @@ Se evalúa qué componentes influyen mas en el precio
 matriz_cor <- cor(df) |> round(3)
 kable(matriz_cor, caption = "Matriz de Correlación de Pearson")
 ```
+
+
+### Conclusiones 
+
+* **Principales impulsores del precio:** Al observar la fila/columna de price, los coeficientes positivos más altos corresponden a las especificaciones de memoria RAM, tarjeta gráfica dedicada y almacenamiento, confirmando que la capacidad de procesamiento gráfico y de memoria explican en mayor medida el aumento del precio.
+
+* **Independencia de la calificación:** La correlación cercana a cero entre rating y los demas componente demuestra que pagar un precio más elevado o adquirir mejor hardware no garantiza una mejor puntuación.
