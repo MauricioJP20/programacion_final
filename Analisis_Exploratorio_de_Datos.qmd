@@ -165,6 +165,16 @@ df |>
   tema_eda
 ```
 
+
+### Conclusiones de distribución de graphics
+
+* **Predominio de integrados:** De las 2.547 laptops analizadas, 2.106 equipos (82,7 %) cuentan con GPU integrada, mientras que solo 441 equipos (17,3 %) cuentan con placa dedicada.
+
+* **Perfil del catálogo:** Esta proporción confirma que la oferta general de Amazon está orientada mayoritariamente a tareas de oficina, estudio y uso cotidiano, reservando las tarjetas dedicadas para un segmento específico de gaming y diseño.
+
+
+
+
 ## Análisis de frecuencia de price
 
 **Regla de Sturges** sobre la variable `price` construyendo intervalos exactos desde el mínimo (`USD 57,99`) hasta el máximo (`USD 11.261,24`).
