@@ -83,5 +83,11 @@ kable(t(cuartiles), digits = 2, caption = "cuartiles")
 deciles <- sapply(df_cuanti, function(x) quantile(x, probs = seq(0.1, 0.9, by = 0.1)))
 kable(t(deciles), digits = 2, caption = "deciles")
 ```
+## Percentiles (1%, 5%, 95%, 99%)
+
+```{r}
+percentiles <- sapply(df_cuanti, function(x) quantile(x, probs = c(0.001, 0.05, 0.95, 0.99)))
+kable(t(percentiles), digits = 2, caption = "percentiles destacados")
+```
 
 
