@@ -97,6 +97,12 @@ kable(t(percentiles), digits = 2, caption = "percentiles destacados")
 #| fig-height: 6
 
 df_long <- df_cuanti |> pivot_longer(cols = everything(), names_to = "variable", values_to = "valor")
-```
 
+
+ggplot(df_long, aes(x = valor)) + 
+  geom_histogram(bins = 15, fill = "#375a7f", color = "#222222") + 
+  facet_wrap(~variable, scales = "free") +
+  labs(title = "Histogramas de variables cuantitativas", x = "Valor", y = "Frecuencia") +
+  tema_eda
+```
 
