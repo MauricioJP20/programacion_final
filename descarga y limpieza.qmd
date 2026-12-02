@@ -182,8 +182,20 @@ df_limpio <- df_limpio |>
 
 head(df_limpio)
 ```
+## Imputacion de screen_size
 
+se calcula el promedio y se reemplazan los valores NA
 
+```{r}
+#| label: imputacion de screen_size
+promedio_screen <- round(mean(df_limpio$screen_size, na.rm = TRUE), 2)
+
+# Reemplazar los valores NA
+df_limpio <- df_limpio |>
+  mutate(screen_size = replace_na(screen_size, promedio_screen))
+
+sum(is.na(df_limpio$screen_size))
+```
 
 
 
