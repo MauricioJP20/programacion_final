@@ -70,4 +70,12 @@ medida_central <- sapply(df_cuanti , function(x) {
 kable(t(medida_central), digits = 2, caption = "tendencia central: Meida, Mediana y Moda")
 
 ```
+## Cuartiles (25%, 50% y 75%)
+
+```{r}
+
+cuartiles <- sapply(df_cuanti, function(x) quantile(x, probs = c(0.25, 0.50, 0.75)))
+kable(t(cuartiles), digits = 2, caption = "cuartiles")
+```
+
 
