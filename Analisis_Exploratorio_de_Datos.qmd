@@ -228,6 +228,10 @@ ggplot(df, aes(x = price)) +
   ) +
   tema_eda
 ```
+### Conclusiones 
+
+* **Brecha entre media y mediana:** Las líneas verticales muestran cómo los equipos de gama alta desplazan la media de 1.382,95 casi 190 por encima de la mediana de 1.193,72, confirmando que la mediana es el indicador más representativo del precio típico de mercado.
+
 
 ## Correlaciones
 
