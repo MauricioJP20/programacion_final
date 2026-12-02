@@ -168,6 +168,22 @@ summary(df_limpio$cpu_speed)
 ```
 
 
+## Imputacion de cpu_speed
+
+se calcula el promedio y se reemplzarán valores NA con el resultado
+
+```{r}
+#| label: imputacion de cpu
+promedio_cpu <- round(mean(df_limpio$cpu_speed, na.rm = TRUE), 2)
+
+# Reemplazar los valores NA
+df_limpio <- df_limpio |>
+  mutate(cpu_speed = replace_na(cpu_speed, promedio_cpu))
+
+head(df_limpio)
+```
+
+
 
 
 
