@@ -6,3 +6,17 @@ format:
     orientation: rows
     theme: cosmo
 ---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(knitr)
+library(plotly)
+library(DT)
+
+dataset <- read_csv("datos procesados/laptops_limpio.csv")
+
+dataset_cuanti <- dataset |> select(-graphics)
+```
