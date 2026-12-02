@@ -1,0 +1,10 @@
+---
+title: "descarga y limpieza"
+author: "mauricio jurado"
+format: html
+editor: visual
+---
+```{r}
+
+```
+
