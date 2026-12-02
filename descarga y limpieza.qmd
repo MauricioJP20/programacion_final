@@ -3,8 +3,19 @@ title: "descarga y limpieza"
 author: "mauricio jurado"
 format: html
 editor: visual
----
-```{r}
+--- 
 
+##Descarga
+este bloque descarga el .zip del repo MATE, pero antes crea los directorios de destino
+```{r}
+dir.create("datos crudos", recursive = TRUE, showWarnings = FALSE)
+download.file("https://github.com/MauricioJP20/MAte/raw/main/archive.zip", destfile = "datos crudos/archive.zip", mode = "wb")
+
+```
+# Descomprimir el .zip
+se utiliza unzip y se guarda el archivo con exdir en la carpeta datos crudos
+```{r}
+archivos <- unzip("datos crudos/archive.zip", exdir = "datos crudos")
+archivos
 ```
 
