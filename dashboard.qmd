@@ -113,3 +113,14 @@ ggplot(dataset_long, aes(x = Valor)) +
   labs(x = "Valor", y = "Frecuencia") +
   theme_minimal()
 ```
+
+### Column {width=50%}
+
+```{r}
+#| title: "Boxplots por Variable"
+ggplot(dataset_long, aes(y = Valor)) +
+  geom_boxplot(fill = "lightgreen", color = "black") +
+  facet_wrap(~Variable, scales = "free") +
+  labs(y = "Valor") +
+  theme_minimal()
+```
