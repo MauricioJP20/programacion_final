@@ -66,3 +66,18 @@ p_precio <- ggplot(dataset, aes(x = price)) +
 
 ggplotly(p_precio)
 ```
+
+### Column {width=40%}
+
+```{r}
+#| title: "Cantidad por Tipo de Gráfica (0 = Integrada, 1 = Dedicada)"
+p_gpu_bar <- dataset |>
+  mutate(Tipo_GPU = if_else(graphics == 1, "Dedicada (1)", "Integrada (0)")) |>
+  ggplot(aes(x = Tipo_GPU, fill = Tipo_GPU)) +
+  geom_bar() +
+  scale_fill_manual(values = c("Integrada (0)" = "#F8766D", "Dedicada (1)" = "#00BFC4")) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+ggplotly(p_gpu_bar)
+```
