@@ -12,12 +12,30 @@ dir.create("datos crudos", recursive = TRUE, showWarnings = FALSE)
 download.file("https://github.com/MauricioJP20/MAte/raw/main/archive.zip", destfile = "datos crudos/archive.zip", mode = "wb")
 
 ```
-# Descomprimir el .zip
+##Descomprimir el .zip
 se utiliza unzip y se guarda el archivo con exdir en la carpeta datos crudos
 ```{r}
 archivos <- unzip("datos crudos/archive.zip", exdir = "datos crudos")
 archivos
 ```
 
+
+##Carga y exploración 
+
+se carga el archivo con read_csv() de tydiverse, se se ven los tipos de datos y valores faltantes
+
+
+```{r}
+#| label: carga-y-exploracion
+#| message: false
+library(tidyverse)
+
+df_raw <- read_csv("datos crudos/amazon_laptop_prices_v01.csv")
+
+head(df_raw)
+
+glimpse(df_raw)
+
+```
 
 
