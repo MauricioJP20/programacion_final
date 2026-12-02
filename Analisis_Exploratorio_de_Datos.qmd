@@ -115,6 +115,7 @@ ggplot(df_long, aes(x = valor)) +
 * **Componentes y precio:** Las variables price, harddisk y ram presentan un marcado sesgo hacia la izquierda. La mayor parte de la oferta se concentra en configuraciones estándar (8 a 16 GB de RAM, 256 a 512 GB de almacenamiento y precios menores a USD 1.820), mientras que hacia la derecha se encuentran equipos de alto rendimiento.
 
 * **Concentración por estándares:** El tamaño de pantalla no sigue una distribución uniforme, sino que se agrupa en torno a los formatos estándar, con picos en **14"** y **15,6"**.
+
 * **Efecto de la imputación (`cpu_speed` y `rating`):** Ambas variables tienen un pico en los valores imputados (**1,65 GHz** y **4,09 estrellas**).
 
 
@@ -132,6 +133,17 @@ ggplot(df_long, aes(y = valor)) +
   tema_eda + 
   theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
 ```
+
+###Conclusiones 
+
+* **Memoria y almacenamiento:** En ram, el 50 % central de los equipos se ubica entre **8 GB y 32 GB**, con bigotes que alcanzan los 64 GB y valores atípicos extremos en 96 y 128 GB. En harddisk, la caja abarca de **256 GB a 1.000 GB** (mediana en **512 GB**), destacando valores atípicos de hasta 8.000 GB.
+
+* **Screen_size:** La línea blanca de la mediana coincide exactamente con el borde superior (**15,6"**), mostrando que Q2 y Q3 valen lo mismo; por debajo aparecen valores de entre 10–11,6 y por encima 22 y 27.
+
+* **Dispersión de `price`:** El rango intercuartílico se mantiene entre 730,99 y 1.819,49 (mediana de 1.193,72), pero presenta puntos atípicos que llegan hasta 11.261,24.
+
+* **Rango intercuartílico nulo de cpu_speed y rating:** Debido a la alta concentración tras imputar los valores faltantes con el promedio, la distancia entre Q1 y Q3 se reduce a cero, aplastando la caja en una línea horizontal.
+
 
 ## Distribución de graphics
 
