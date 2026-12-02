@@ -224,6 +224,28 @@ df_limpio <- df_limpio |>
 head(df_limpio)
 ```
 
+## Imputacion de price
+
+se reemplazan los NA por el promedio de price
+
+```{r}
+#| label: imputacion de price
+promedio_price <- round(mean(df_limpio$price, na.rm = TRUE), 2)
+
+# Reemplazar los valores NA
+df_limpio <- df_limpio |>
+  mutate(price = replace_na(price, promedio_price))
+
+head(df_limpio)
+```
+
+## verificacion de valores faltantes
+
+```{r}
+print("cantidad de valores NA:")
+sum(is.na(df_limpio))
+```
+
 
 
 
