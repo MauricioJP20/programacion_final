@@ -202,6 +202,13 @@ kable(tabla_frecuencias, digits = 2, caption = "Tabla de Frecuencias Agrupadas -
 
 ```
 
+### Conclusiones de freceuncias de price
+
+* **Agrupamiento en 13 clases:** Al aplicar la regla de Sturges, el recorrido completo de precios desde 57,99 hasta 11.261,24 queda dividido en 13 intervalos (~861,79 cada uno).
+
+* **Concentración en rangos bajos y medios:** Más del 75 % del catálogo se concentra en los primeros tramos por debajo de los 1.820, donde la frecuencia absoluta alcanza sus valores máximos.
+
+
 ## Histograma detallado de price
 
 ```{r}
