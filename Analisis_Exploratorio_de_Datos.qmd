@@ -41,9 +41,9 @@ head(df)
 
 ## Identificación de variables estadísticas
 
-* **Variables cuantitativas:** screen_size, harddisk, ram, cpu_speed, rating y price
+- **Variables cuantitativas:** screen_size, harddisk, ram, cpu_speed, rating y price
 
-* **Variables cualitativas:** graphics
+- **Variables cualitativas:** graphics
 
 ## Medidas de posición por variable
 
@@ -70,6 +70,7 @@ medida_central <- sapply(df_cuanti , function(x) {
 kable(t(medida_central), digits = 2, caption = "tendencia central: Meida, Mediana y Moda")
 
 ```
+
 ## Cuartiles (25%, 50% y 75%)
 
 ```{r}
@@ -77,18 +78,21 @@ kable(t(medida_central), digits = 2, caption = "tendencia central: Meida, Median
 cuartiles <- sapply(df_cuanti, function(x) quantile(x, probs = c(0.25, 0.50, 0.75)))
 kable(t(cuartiles), digits = 2, caption = "cuartiles")
 ```
+
 ## Deciles (de 10% a 90%)
 
 ```{r}
 deciles <- sapply(df_cuanti, function(x) quantile(x, probs = seq(0.1, 0.9, by = 0.1)))
 kable(t(deciles), digits = 2, caption = "deciles")
 ```
+
 ## Percentiles (1%, 5%, 95%, 99%)
 
 ```{r}
 percentiles <- sapply(df_cuanti, function(x) quantile(x, probs = c(0.001, 0.05, 0.95, 0.99)))
 kable(t(percentiles), digits = 2, caption = "percentiles destacados")
 ```
+
 ## Gráficos (histogramas, boxplots y barras)
 
 ```{r}
@@ -106,7 +110,6 @@ ggplot(df_long, aes(x = valor)) +
   labs(title = "Histogramas de variables cuantitativas", x = "Valor", y = "Frecuencia") +
   tema_eda
 ```
-
 
 ## Diagramas de caja
 
@@ -146,7 +149,6 @@ df |>
 ## Análisis de frecuencia de price
 
 **Regla de Sturges** sobre la variable `price` construyendo intervalos exactos desde el mínimo (`USD 57,99`) hasta el máximo (`USD 11.261,24`).
-
 
 ```{r}
 #| label: frecuencias-sturges
@@ -190,9 +192,10 @@ ggplot(df, aes(x = price)) +
   ) +
   tema_eda
 ```
-## Correlaciones 
 
-Se evalua que componentes influyen mas en el precio
+## Correlaciones
+
+Se evalúa qué componentes influyen mas en el precio
 
 ```{r}
 #| label: analisis-bivariado
@@ -202,7 +205,3 @@ Se evalua que componentes influyen mas en el precio
 matriz_cor <- cor(df) |> round(3)
 kable(matriz_cor, caption = "Matriz de Correlación de Pearson")
 ```
-
-
-
-
