@@ -86,7 +86,7 @@ df_limpio <- df_sel |>
 df_limpio |> count(graphics)
 head(df_limpio)
 ```
-##Promedio de "graphics" e imputación valores
+## Promedio de "graphics" e imputación valores
 
 Para eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 850 dedicados.
 
@@ -96,8 +96,41 @@ df_limpio <- df_limpio |>
   mutate(graphics = replace_na(graphics, 0))
 df_limpio |> count(graphics)
 ```
+## Limpieza de letras y simbolos
 
-##
+Todas las variables utilizan unidades y estan en formato txt, lo que se hara es borrar las letras y simbolos, y unificar los tipos de datos con parse_number
+
+```{r}
+#| label: limpieza-simbolos-unidades
+
+# Limpiamos símbolos/letras y estandarizamos unidades a tipo numérico (<dbl>)
+df_limpio <- df_limpio |>
+  mutate(
+    screen_size = parse_number(as.character(screen_size)),
+    
+    harddisk = case_when(
+      str_detect(str_to_upper(as.character(harddisk)), "TB") ~ parse_number(as.character(harddisk)) * 1000,
+      str_detect(str_to_upper(as.character(harddisk)), "MB") ~ parse_number(as.character(harddisk)) / 1000,
+      TRUE ~ parse_number(as.character(harddisk))
+    ),
+    
+    ram = case_when(
+      str_detect(str_to_upper(as.character(ram)), "TB") ~ parse_number(as.character(ram)) * 1000,
+      str_detect(str_to_upper(as.character(ram)), "MB") ~ parse_number(as.character(ram)) / 1000,
+      TRUE ~ parse_number(as.character(ram))
+    ),
+    
+    cpu_speed = case_when(
+      str_detect(str_to_upper(as.character(cpu_speed)), "MHZ") ~ parse_number(as.character(cpu_speed)) / 1000,
+      TRUE ~ parse_number(as.character(cpu_speed))
+    ),
+    
+    price = parse_number(as.character(price))
+  )
+
+head(df_limpio)
+```
+
 
 
 
