@@ -196,6 +196,19 @@ df_limpio <- df_limpio |>
 
 sum(is.na(df_limpio$screen_size))
 ```
+## imputacion de ram
+
+```{r}
+#| label: imputacion de ram
+
+promedio_ram <- round(mean(df_limpio$ram, na.rm = TRUE), 2)
+
+# Reemplazar los valores NA
+df_limpio <- df_limpio |>
+  mutate(ram = replace_na(ram, promedio_ram))
+
+head(df_limpio)
+```
 
 
 
