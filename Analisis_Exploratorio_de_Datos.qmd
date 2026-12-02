@@ -15,6 +15,13 @@ format:
 Direccion: datos procesados/laptops_limpio.csv
 
 ```{r}
+#| label: setup
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(knitr)
+
 df <- read.csv("datos procesados/laptops_limpio.csv")
 
 tema_eda <- theme_minimal(base_size = 12) +
@@ -30,5 +37,37 @@ tema_eda <- theme_minimal(base_size = 12) +
   )
 
 head(df)
+```
+
+## Identificación de variables estadísticas
+
+* **Variables cuantitativas:** screen_size, harddisk, ram, cpu_speed, rating y price
+
+* **Variables cualitativas:** graphics
+
+## Medidas de posición por variable
+
+Calculo de medidas de tendencia central (media, mediana y moda) y de posición no central (cuartiles, deciles, percentiles)
+
+```{r}
+#| label: medidas de posición
+
+calc_moda <- function(x) {
+  ux <- unique(x)
+  ux[which.max(tabulate(match(x, ux)))]
+}
+
+df_cuanti <- df |> select(-graphics)
+
+medida_central <- sapply(df_cuanti , function(x) {
+  c(
+    Media = mean(x),
+    Mediana = median(x),
+    Moda = calc_moda(x)
+  )
+})
+
+kable(t(medida_central), digits = 2, caption = "tendencia central: Meida, Mediana y Moda")
+
 ```
 
