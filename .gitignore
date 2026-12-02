@@ -55,3 +55,4 @@ src/*.so
 src/*.dll
 
 datos crudos/
+datos procesados/

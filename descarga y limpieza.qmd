@@ -247,5 +247,23 @@ sum(is.na(df_limpio))
 ```
 
 
+## Verificacion de duplicados y guardado de datos procesados
+
+Se examinará y eliminarán las filas exactamente duplicadas con distint(), luego se creará el archivo "datos procesados" y se guardará df_limpio
+
+```{r}
+#| label: duplicados-y-exportacion
+filas_antes <- nrow(df_limpio)
+filas_antes
+
+df_limpio <- df_limpio |>
+  distinct()
+
+filas_despues <- nrow(df_limpio)
+filas_despues
+
+dir.create("datos procesados", showWarnings = FALSE)
+write_csv(df_limpio, "datos procesados/laptops_limpio.csv")
+```
 
 
