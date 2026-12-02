@@ -8,7 +8,8 @@ Objetivos:
   - Justificar decisiones de limpieza en celdas de texto (hecho 2/12/26 04:53)
       - observaciones: Se limpiaron todos los NA con promedios o moda segun corresponda, y se borraron mas de 1000 filas duplicadas
   - Crear dashboard que contenga estadistica descriptiva y explicación por variable
-  - Generar informe EDA
+  - Generar informe EDA (hecho 2/12/26 18:21)
+      - observaciones: se crearon los gráficos y conclusiones de los mismos
   - Incorporar aprendizajes de taller de Betsy
   - Publicar en github pages
 
