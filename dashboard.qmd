@@ -81,3 +81,17 @@ p_gpu_bar <- dataset |>
 
 ggplotly(p_gpu_bar)
 ```
+
+```{r}
+#| title: "Precio según Tipo de Gráfica"
+p_gpu_box <- dataset |>
+  mutate(Tipo_GPU = if_else(graphics == 1, "Dedicada (1)", "Integrada (0)")) |>
+  ggplot(aes(x = Tipo_GPU, y = price, fill = Tipo_GPU)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("Integrada (0)" = "#F8766D", "Dedicada (1)" = "#00BFC4")) +
+  labs(x = "Tipo de Gráfica", y = "Precio (USD)") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+ggplotly(p_gpu_box)
+```
