@@ -20,3 +20,17 @@ dataset <- read_csv("datos procesados/laptops_limpio.csv")
 
 dataset_cuanti <- dataset |> select(-graphics)
 ```
+
+# Resumen
+
+## Row {height=20%}
+
+```{r}
+#| content: valuebox
+#| title: "Total de laptops"
+list(
+  icon = "laptop",
+  color = "primary",
+  value = nrow(dataset)
+)
+```
