@@ -95,3 +95,21 @@ p_gpu_box <- dataset |>
 
 ggplotly(p_gpu_box)
 ```
+
+# Gráficos por Variable
+
+## Row
+
+### Column {width=50%}
+
+```{r}
+#| title: "Histogramas por Variable"
+dataset_long <- dataset_cuanti |>
+  pivot_longer(cols = everything(), names_to = "Variable", values_to = "Valor")
+
+ggplot(dataset_long, aes(x = Valor)) +
+  geom_histogram(bins = 15, fill = "steelblue", color = "black") +
+  facet_wrap(~Variable, scales = "free") +
+  labs(x = "Valor", y = "Frecuencia") +
+  theme_minimal()
+```
