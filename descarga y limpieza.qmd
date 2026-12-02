@@ -3,7 +3,7 @@ title: "descarga y limpieza"
 author: "mauricio jurado"
 format: html
 editor: visual
---- 
+---
 
 ## Descarga
 
@@ -14,6 +14,7 @@ dir.create("datos crudos", recursive = TRUE, showWarnings = FALSE)
 download.file("https://github.com/MauricioJP20/MAte/raw/main/archive.zip", destfile = "datos crudos/archive.zip", mode = "wb")
 
 ```
+
 ## Descomprimir el .zip
 
 se utiliza unzip y se guarda el archivo con exdir en la carpeta datos crudos
@@ -23,11 +24,9 @@ archivos <- unzip("datos crudos/archive.zip", exdir = "datos crudos")
 archivos
 ```
 
-
-## Carga y exploración 
+## Carga y exploración
 
 se carga el archivo con read_csv() de tydiverse, se se ven los tipos de datos y valores faltantes
-
 
 ```{r}
 #| label: carga-y-exploracion
@@ -39,10 +38,10 @@ df_raw <- read_csv("datos crudos/amazon_laptop_prices_v01.csv")
 head(df_raw)
 
 ```
-## Selección de columnas 
+
+## Selección de columnas
 
 Para el análisis se eligen 7 variables de interés (`screen size`, `harddisk`, `ram`, `graphics`, `cpu speed`, `rating` y `price`), esto mediante select().
-
 
 ```{r}
 #| label: seleccion-columnas
@@ -59,15 +58,14 @@ df_sel <- df_raw |>
 
 head(df_sel)
 ```
+
 ## Binarización de la variable "graphics"
 
-Se transforma la variable "graphics" a binario  para facilitar su uso en el análisis estadístico.
+Se transforma la variable "graphics" a binario para facilitar su uso en el análisis estadístico.
 
-0: Integrated
-1: Dedicated
+0: Integrated 1: Dedicated
 
 case_when(), str_to_lower() y str_squish() para evitar errores por mayúsculas o espacios, ademas de preservar los valores NA.
-
 
 ```{r}
 #| label: binarizacion-graphics
@@ -86,6 +84,7 @@ df_limpio <- df_sel |>
 df_limpio |> count(graphics)
 head(df_limpio)
 ```
+
 ## Promedio de "graphics" e imputación valores
 
 Para eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 850 dedicados.
@@ -96,6 +95,7 @@ df_limpio <- df_limpio |>
   mutate(graphics = replace_na(graphics, 0))
 df_limpio |> count(graphics)
 ```
+
 ## Limpieza de letras y simbolos
 
 Todas las variables utilizan unidades y estan en formato txt, lo que se hara es borrar las letras y simbolos, y unificar los tipos de datos con parse_number
@@ -130,7 +130,8 @@ df_limpio <- df_limpio |>
 
 head(df_limpio)
 ```
-## Imputacion en harddisk 
+
+## Imputacion en harddisk
 
 Se calcula el promedio y se reemplazan los valores NA por el resultado
 
@@ -155,7 +156,8 @@ Se detectaron valores atipicos al intentar imputar, asique se realizara una veri
 # 1. Ver mínimo, mediana, media y máximo
 summary(df_limpio$cpu_speed)
 ```
-## Correcion de anomalias 
+
+## Correcion de anomalias
 
 Se detectan valores imposibles de cpu_speed (9120 ghz), se los convertirá en NA a valores mayores a 6 ghz, que es el rango comercial habitual
 
@@ -166,7 +168,6 @@ df_limpio <- df_limpio |>
   mutate(cpu_speed = if_else(cpu_speed > 6, NA_real_, cpu_speed))
 summary(df_limpio$cpu_speed)
 ```
-
 
 ## Imputacion de cpu_speed
 
@@ -182,6 +183,7 @@ df_limpio <- df_limpio |>
 
 head(df_limpio)
 ```
+
 ## Imputacion de screen_size
 
 se calcula el promedio y se reemplazan los valores NA
@@ -196,6 +198,7 @@ df_limpio <- df_limpio |>
 
 sum(is.na(df_limpio$screen_size))
 ```
+
 ## imputacion de ram
 
 ```{r}
@@ -209,9 +212,10 @@ df_limpio <- df_limpio |>
 
 head(df_limpio)
 ```
+
 ## Imputacion de rating
 
-se reemplazaran los valores NA por el promedio 
+se reemplazaran los valores NA por el promedio
 
 ```{r}
 #| label: imputacion de rating
@@ -245,7 +249,6 @@ head(df_limpio)
 print("cantidad de valores NA:")
 sum(is.na(df_limpio))
 ```
-
 
 ## Verificacion de duplicados y guardado de datos procesados
 
