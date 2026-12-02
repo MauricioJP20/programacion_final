@@ -143,3 +143,33 @@ df |>
   tema_eda
 ```
 
+## Análisis de frecuencia de price
+
+**Regla de Sturges** sobre la variable `price` construyendo intervalos exactos desde el mínimo (`USD 57,99`) hasta el máximo (`USD 11.261,24`).
+
+
+```{r}
+#| label: frecuencias-sturges
+#| fig-width: 9
+#| fig-height: 4.5
+
+num_intervalos <- nclass.Sturges(df$price)
+cortes <- seq(min(df$price), max(df$price), length.out = num_intervalos + 1)
+intervalos <- cut(df$price, breaks = cortes, include.lowest = TRUE, right = FALSE, dig.lab = 10)
+
+tabla_frecuencias <- df |>
+  mutate(Clase = intervalos) |>
+  group_by(Clase) |>
+  summarise(Frecuencia_Absoluta = n()) |>
+  mutate(
+    Frecuencia_Relativa = Frecuencia_Absoluta / sum(Frecuencia_Absoluta),
+    Frecuencia_Porcentual = Frecuencia_Relativa * 100,
+    Frecuencia_Acumulada = cumsum(Frecuencia_Absoluta)
+  )
+
+kable(tabla_frecuencias, digits = 2, caption = "Tabla de Frecuencias Agrupadas - Precio (USD)")
+
+```
+
+
+
