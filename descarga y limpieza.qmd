@@ -147,6 +147,25 @@ df_limpio <- df_limpio |>
 head(df_limpio)
 ```
 
+## Verificacion de outlayers en cpu_speed
+
+Se detectaron valores atipicos al intentar imputar, asique se realizara una verificacion y una posterior correcion
+
+```{r}
+# 1. Ver mínimo, mediana, media y máximo
+summary(df_limpio$cpu_speed)
+```
+## Correcion de anomalias 
+
+Se detectan valores imposibles de cpu_speed (9120 ghz), se los convertirá en NA a valores mayores a 6 ghz, que es el rango comercial habitual
+
+```{r}
+#| label: correcion de valores
+
+df_limpio <- df_limpio |>
+  mutate(cpu_speed = if_else(cpu_speed > 6, NA_real_, cpu_speed))
+summary(df_limpio$cpu_speed)
+```
 
 
 
