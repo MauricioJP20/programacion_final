@@ -89,5 +89,14 @@ kable(t(deciles), digits = 2, caption = "deciles")
 percentiles <- sapply(df_cuanti, function(x) quantile(x, probs = c(0.001, 0.05, 0.95, 0.99)))
 kable(t(percentiles), digits = 2, caption = "percentiles destacados")
 ```
+## Gráficos (histogramas, boxplots y barras)
+
+```{r}
+#| label: Distribuciones
+#| fig-width: 10
+#| fig-height: 6
+
+df_long <- df_cuanti |> pivot_longer(cols = everything(), names_to = "variable", values_to = "valor")
+```
 
 
