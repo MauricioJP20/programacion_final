@@ -110,6 +110,13 @@ ggplot(df_long, aes(x = valor)) +
   labs(title = "Histogramas de variables cuantitativas", x = "Valor", y = "Frecuencia") +
   tema_eda
 ```
+### Conlcusiones
+
+* **Componentes y precio:** Las variables price, harddisk y ram presentan un marcado sesgo hacia la izquierda. La mayor parte de la oferta se concentra en configuraciones estándar (8 a 16 GB de RAM, 256 a 512 GB de almacenamiento y precios menores a USD 1.820), mientras que hacia la derecha se encuentran equipos de alto rendimiento.
+
+* **Concentración por estándares:** El tamaño de pantalla no sigue una distribución uniforme, sino que se agrupa en torno a los formatos estándar, con picos en **14"** y **15,6"**.
+* **Efecto de la imputación (`cpu_speed` y `rating`):** Ambas variables tienen un pico en los valores imputados (**1,65 GHz** y **4,09 estrellas**).
+
 
 ## Diagramas de caja
 
