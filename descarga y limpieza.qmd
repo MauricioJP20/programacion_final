@@ -37,5 +37,22 @@ head(df_raw)
 glimpse(df_raw)
 
 ```
+##Selección de columnas 
 
+Para el análisis se eligen 7 variables de interés (`screen size`, `harddisk`, `ram`, `graphics`, `cpu speed`, `rating` y `price`), esto mediante select().
 
+```{r}
+#| label: seleccion-columnas
+df_sel <- df_raw |>
+  select(
+    `screen_size`,
+    harddisk,
+    ram,
+    graphics,
+    `cpu_speed`,
+    rating,
+    price
+  )
+
+glimpse(df_sel)
+```
