@@ -130,6 +130,22 @@ df_limpio <- df_limpio |>
 
 head(df_limpio)
 ```
+## Imputacion en harddisk 
+
+Se calcula el promedio y se reemplazan los valores NA por el resultado
+
+```{r}
+#| label: imputacion-harddisk
+# Promedio de harddisk sin valores faltantes
+promedio_harddisk <- round(mean(df_limpio$harddisk, na.rm = TRUE))
+
+# Reemplazo por el promedio calculado
+df_limpio <- df_limpio |>
+  mutate(harddisk = replace_na(harddisk, promedio_harddisk))
+
+# 3. Verifición
+head(df_limpio)
+```
 
 
 
