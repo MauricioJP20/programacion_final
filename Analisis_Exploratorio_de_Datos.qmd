@@ -99,10 +99,27 @@ kable(t(percentiles), digits = 2, caption = "percentiles destacados")
 df_long <- df_cuanti |> pivot_longer(cols = everything(), names_to = "variable", values_to = "valor")
 
 
+
 ggplot(df_long, aes(x = valor)) + 
   geom_histogram(bins = 15, fill = "#375a7f", color = "#222222") + 
   facet_wrap(~variable, scales = "free") +
   labs(title = "Histogramas de variables cuantitativas", x = "Valor", y = "Frecuencia") +
   tema_eda
+```
+
+
+## Diagramas de caja
+
+```{r}
+#| label: Distribuciones
+#| fig-width: 10
+#| fig-height: 6
+
+ggplot(df_long, aes(y = valor)) + 
+  geom_boxplot(fill = "#00bc8c", color = "#eaeaea", outlier.color = "#f39c12", outlier.alpha = 0.6) + 
+  facet_wrap(~variable, scales = "free") + 
+  labs(title = "Boxplots de var´s cuantitativas", y = "valor") +
+  tema_eda + 
+  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
 ```
 
