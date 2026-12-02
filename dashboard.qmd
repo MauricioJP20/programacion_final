@@ -34,3 +34,12 @@ list(
   value = nrow(dataset)
 )
 ```
+```{r}
+#| content: valuebox
+#| title: "Precio mediano (USD)"
+list(
+  icon = "currency-dollar",
+  color = "success",
+  value = round(median(dataset$price), 2)
+)
+```
