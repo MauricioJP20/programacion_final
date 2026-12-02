@@ -265,5 +265,3 @@ filas_despues
 dir.create("datos procesados", showWarnings = FALSE)
 write_csv(df_limpio, "datos procesados/laptops_limpio.csv")
 ```
-
-
