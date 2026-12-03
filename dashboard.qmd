@@ -150,3 +150,24 @@ kable(t(medidas_centrales), digits = 2, caption = "Tendencia Central: Media, Med
 cuartiles <- sapply(dataset_cuanti, function(x) quantile(x, probs = c(0.25, 0.50, 0.75)))
 kable(t(cuartiles), digits = 2, caption = "Cuartiles")
 ```
+
+### Column {width=50%}
+
+```{r}
+#| title: "Tabla de Frecuencias Agrupadas - Precio (USD)"
+num_intervalos <- nclass.Sturges(dataset$price)
+cortes <- seq(min(dataset$price), max(dataset$price), length.out = num_intervalos + 1)
+intervalos <- cut(dataset$price, breaks = cortes, include.lowest = TRUE, right = FALSE, dig.lab = 10)
+
+tabla_frecuencias <- dataset |>
+  mutate(Clase = intervalos) |>
+  group_by(Clase) |>
+  summarise(Frecuencia_Absoluta = n()) |>
+  mutate(
+    Frecuencia_Relativa = Frecuencia_Absoluta / sum(Frecuencia_Absoluta),
+    Frecuencia_Porcentual = Frecuencia_Relativa * 100,
+    Frecuencia_Acumulada = cumsum(Frecuencia_Absoluta)
+  )
+
+kable(tabla_frecuencias, digits = 2)
+```
