@@ -122,7 +122,7 @@ ggplot(df_long, aes(x = valor)) +
 ## Diagramas de caja
 
 ```{r}
-#| label: Distribuciones
+#| label: boxplots-cuantitativas
 #| fig-width: 10
 #| fig-height: 6
 
@@ -212,7 +212,7 @@ kable(tabla_frecuencias, digits = 2, caption = "Tabla de Frecuencias Agrupadas -
 ## Histograma detallado de price
 
 ```{r}
-#| label: frecuencias-sturges
+#| label: histograma-sturges
 #| fig-width: 9
 #| fig-height: 4.5
 

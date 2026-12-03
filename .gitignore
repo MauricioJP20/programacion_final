@@ -49,10 +49,12 @@ po/*~
 # RStudio Connect folder
 rsconnect/
 
-# compiled code 
+# compiled code
 src/*.o
 src/*.so
 src/*.dll
 
 datos crudos/
 datos procesados/
+/.quarto/
+**/*.quarto_ipynb
