@@ -76,7 +76,7 @@ df_limpio <- df_sel |>
   mutate(
     graphics = case_when(
       str_to_lower(str_squish(graphics)) == "integrated" ~ 0L,
-      str_to_lower(str_squish(graphics)) == "dedicated" ~ 1L,
+      !is.na(graphics) ~ 1L,
       TRUE ~ NA_integer_
     )
   )
