@@ -78,10 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d0cfe7a3482e0d49a74229a8f3b76718.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3b3a1b88915a572f254f0096915d5cc9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -109,11 +109,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
 
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -153,7 +157,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#descarga" id="toc-descarga" class="nav-link active" data-scroll-target="#descarga">Descarga</a></li>
+  <li><a href="#descomprimir-el-.zip" id="toc-descomprimir-el-.zip" class="nav-link" data-scroll-target="#descomprimir-el-.zip">Descomprimir el .zip</a></li>
+  <li><a href="#carga-y-exploración" id="toc-carga-y-exploración" class="nav-link" data-scroll-target="#carga-y-exploración">Carga y exploración</a></li>
+  <li><a href="#selección-de-columnas" id="toc-selección-de-columnas" class="nav-link" data-scroll-target="#selección-de-columnas">Selección de columnas</a></li>
+  <li><a href="#binarización-de-la-variable-graphics" id="toc-binarización-de-la-variable-graphics" class="nav-link" data-scroll-target="#binarización-de-la-variable-graphics">Binarización de la variable “graphics”</a></li>
+  <li><a href="#limpieza-de-letras-y-simbolos" id="toc-limpieza-de-letras-y-simbolos" class="nav-link" data-scroll-target="#limpieza-de-letras-y-simbolos">Limpieza de letras y simbolos</a></li>
+  <li><a href="#moda-de-graphics-e-imputación-valores" id="toc-moda-de-graphics-e-imputación-valores" class="nav-link" data-scroll-target="#moda-de-graphics-e-imputación-valores">Moda de “graphics” e imputación valores</a></li>
+  <li><a href="#verficacion-de-duplicados" id="toc-verficacion-de-duplicados" class="nav-link" data-scroll-target="#verficacion-de-duplicados">Verficacion de duplicados</a></li>
+  <li><a href="#imputacion-en-harddisk" id="toc-imputacion-en-harddisk" class="nav-link" data-scroll-target="#imputacion-en-harddisk">Imputacion en harddisk</a></li>
+  <li><a href="#verificacion-de-outlayers-en-cpu_speed" id="toc-verificacion-de-outlayers-en-cpu_speed" class="nav-link" data-scroll-target="#verificacion-de-outlayers-en-cpu_speed">Verificacion de outlayers en cpu_speed</a></li>
+  <li><a href="#correcion-de-anomalias" id="toc-correcion-de-anomalias" class="nav-link" data-scroll-target="#correcion-de-anomalias">Correcion de anomalias</a></li>
+  <li><a href="#imputacion-de-cpu_speed" id="toc-imputacion-de-cpu_speed" class="nav-link" data-scroll-target="#imputacion-de-cpu_speed">Imputacion de cpu_speed</a></li>
+  <li><a href="#imputacion-de-screen_size" id="toc-imputacion-de-screen_size" class="nav-link" data-scroll-target="#imputacion-de-screen_size">Imputacion de screen_size</a></li>
+  <li><a href="#imputacion-de-ram" id="toc-imputacion-de-ram" class="nav-link" data-scroll-target="#imputacion-de-ram">imputacion de ram</a></li>
+  <li><a href="#imputacion-de-rating" id="toc-imputacion-de-rating" class="nav-link" data-scroll-target="#imputacion-de-rating">Imputacion de rating</a></li>
+  <li><a href="#imputacion-de-price" id="toc-imputacion-de-price" class="nav-link" data-scroll-target="#imputacion-de-price">Imputacion de price</a></li>
+  <li><a href="#verificacion-de-valores-faltantes" id="toc-verificacion-de-valores-faltantes" class="nav-link" data-scroll-target="#verificacion-de-valores-faltantes">verificacion de valores faltantes</a></li>
+  <li><a href="#guardado-de-datos-procesados" id="toc-guardado-de-datos-procesados" class="nav-link" data-scroll-target="#guardado-de-datos-procesados">Guardado de datos procesados</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -186,16 +215,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="descarga">Descarga</h2>
 <p>este bloque descarga el .zip del repo MATE, pero antes crea los directorios de destino</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"datos crudos"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="st">"https://github.com/MauricioJP20/MAte/raw/main/archive.zip"</span>, <span class="at">destfile =</span> <span class="st">"datos crudos/archive.zip"</span>, <span class="at">mode =</span> <span class="st">"wb"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </section>
 <section id="descomprimir-el-.zip" class="level2">
 <h2 class="anchored" data-anchor-id="descomprimir-el-.zip">Descomprimir el .zip</h2>
 <p>se utiliza unzip y se guarda el archivo con exdir en la carpeta datos crudos</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>archivos <span class="ot">&lt;-</span> <span class="fu">unzip</span>(<span class="st">"datos crudos/archive.zip"</span>, <span class="at">exdir =</span> <span class="st">"datos crudos"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>archivos</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "datos crudos/amazon_laptop_prices_v01.csv"</code></pre>
 </div>
@@ -205,23 +240,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="carga-y-exploración">Carga y exploración</h2>
 <p>se carga el archivo con read_csv() de tydiverse, se se ven los tipos de datos y valores faltantes</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>df_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"datos crudos/amazon_laptop_prices_v01.csv"</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_raw)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 14
-  brand model      screen_size color harddisk cpu   ram   OS    special_features
-  &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt;       &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;           
-1 ROKC  &lt;NA&gt;       14 Inches   Blue  1000 GB  Inte… 8 GB  Wind… &lt;NA&gt;            
-2 HP    &lt;NA&gt;       15.6 Inches Silv… 1000 GB  Inte… 64 GB Wind… Backlit Keyboard
-3 MSI   Vector GP… 15.66 Inch… Core… &lt;NA&gt;     Inte… 32 GB Wind… &lt;NA&gt;            
-4 Apple MacBook A… 13.3 Inches Silv… 256 GB   Unkn… 8 GB  Mac … Backlit Keyboard
-5 Apple MacBook A… 15.3 Inches Midn… 256 GB   Unkn… 8 GB  Mac … &lt;NA&gt;            
-6 Acer  A315-24P-… 15.6 Inches Silv… 128 GB   Ryze… 8 GB  Wind… Backlit Keyboard
-# ℹ 5 more variables: graphics &lt;chr&gt;, graphics_coprocessor &lt;chr&gt;,
-#   cpu_speed &lt;chr&gt;, rating &lt;dbl&gt;, price &lt;chr&gt;</code></pre>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["brand"],"name":[1],"type":["chr"],"align":["left"]},{"label":["model"],"name":[2],"type":["chr"],"align":["left"]},{"label":["screen_size"],"name":[3],"type":["chr"],"align":["left"]},{"label":["color"],"name":[4],"type":["chr"],"align":["left"]},{"label":["harddisk"],"name":[5],"type":["chr"],"align":["left"]},{"label":["cpu"],"name":[6],"type":["chr"],"align":["left"]},{"label":["ram"],"name":[7],"type":["chr"],"align":["left"]},{"label":["OS"],"name":[8],"type":["chr"],"align":["left"]},{"label":["special_features"],"name":[9],"type":["chr"],"align":["left"]},{"label":["graphics"],"name":[10],"type":["chr"],"align":["left"]},{"label":["graphics_coprocessor"],"name":[11],"type":["chr"],"align":["left"]},{"label":["cpu_speed"],"name":[12],"type":["chr"],"align":["left"]},{"label":["rating"],"name":[13],"type":["dbl"],"align":["right"]},{"label":["price"],"name":[14],"type":["chr"],"align":["left"]}],"data":[{"1":"ROKC","2":"NA","3":"14 Inches","4":"Blue","5":"1000 GB","6":"Intel Core i7","7":"8 GB","8":"Windows 11","9":"NA","10":"Integrated","11":"Intel","12":"1.2 GHz","13":"NA","14":"$589.99"},{"1":"HP","2":"NA","3":"15.6 Inches","4":"Silver","5":"1000 GB","6":"Intel Core i5","7":"64 GB","8":"Windows 11 Pro","9":"Backlit Keyboard","10":"Integrated","11":"Intel","12":"NA","13":"4.5","14":"$999.99"},{"1":"MSI","2":"Vector GP66 12UGS-267","3":"15.66 Inches","4":"Core Black","5":"NA","6":"Intel Core i9","7":"32 GB","8":"Windows 11 Home","9":"NA","10":"Dedicated","11":"NA","12":"1.8 GHz","13":"5.0","14":"$1,599.00"},{"1":"Apple","2":"MacBook Air","3":"13.3 Inches","4":"Silver","5":"256 GB","6":"Unknown","7":"8 GB","8":"Mac OS","9":"Backlit Keyboard","10":"Integrated","11":"NA","12":"NA","13":"4.8","14":"$689.99"},{"1":"Apple","2":"MacBook Air","3":"15.3 Inches","4":"Midnight","5":"256 GB","6":"Unknown","7":"8 GB","8":"Mac OS","9":"NA","10":"Integrated","11":"NA","12":"NA","13":"4.8","14":"$1,144.48"},{"1":"Acer","2":"A315-24P-R7VH","3":"15.6 Inches","4":"Silver","5":"128 GB","6":"Ryzen 3","7":"8 GB","8":"Windows 11 S","9":"Backlit Keyboard","10":"Integrated","11":"NA","12":"NA","13":"4.5","14":"$299.99"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
@@ -229,28 +261,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="selección-de-columnas">Selección de columnas</h2>
 <p>Para el análisis se eligen 7 variables de interés (<code>screen size</code>, <code>harddisk</code>, <code>ram</code>, <code>graphics</code>, <code>cpu speed</code>, <code>rating</code> y <code>price</code>), esto mediante select().</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>df_sel <span class="ot">&lt;-</span> df_raw <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">screen_size</span><span class="st">`</span>,</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    harddisk,</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    ram,</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    graphics,</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">cpu_speed</span><span class="st">`</span>,</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    rating,</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    price</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_sel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 7
-  screen_size  harddisk ram   graphics   cpu_speed rating price    
-  &lt;chr&gt;        &lt;chr&gt;    &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt;      &lt;dbl&gt; &lt;chr&gt;    
-1 14 Inches    1000 GB  8 GB  Integrated 1.2 GHz     NA   $589.99  
-2 15.6 Inches  1000 GB  64 GB Integrated &lt;NA&gt;         4.5 $999.99  
-3 15.66 Inches &lt;NA&gt;     32 GB Dedicated  1.8 GHz      5   $1,599.00
-4 13.3 Inches  256 GB   8 GB  Integrated &lt;NA&gt;         4.8 $689.99  
-5 15.3 Inches  256 GB   8 GB  Integrated &lt;NA&gt;         4.8 $1,144.48
-6 15.6 Inches  128 GB   8 GB  Integrated &lt;NA&gt;         4.5 $299.99  </code></pre>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df_sel <span class="ot">&lt;-</span> df_raw <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">screen_size</span><span class="st">`</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    harddisk,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    ram,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    graphics,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">cpu_speed</span><span class="st">`</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    rating,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    price</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_sel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["screen_size"],"name":[1],"type":["chr"],"align":["left"]},{"label":["harddisk"],"name":[2],"type":["chr"],"align":["left"]},{"label":["ram"],"name":[3],"type":["chr"],"align":["left"]},{"label":["graphics"],"name":[4],"type":["chr"],"align":["left"]},{"label":["cpu_speed"],"name":[5],"type":["chr"],"align":["left"]},{"label":["rating"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["price"],"name":[7],"type":["chr"],"align":["left"]}],"data":[{"1":"14 Inches","2":"1000 GB","3":"8 GB","4":"Integrated","5":"1.2 GHz","6":"NA","7":"$589.99"},{"1":"15.6 Inches","2":"1000 GB","3":"64 GB","4":"Integrated","5":"NA","6":"4.5","7":"$999.99"},{"1":"15.66 Inches","2":"NA","3":"32 GB","4":"Dedicated","5":"1.8 GHz","6":"5.0","7":"$1,599.00"},{"1":"13.3 Inches","2":"256 GB","3":"8 GB","4":"Integrated","5":"NA","6":"4.8","7":"$689.99"},{"1":"15.3 Inches","2":"256 GB","3":"8 GB","4":"Integrated","5":"NA","6":"4.8","7":"$1,144.48"},{"1":"15.6 Inches","2":"128 GB","3":"8 GB","4":"Integrated","5":"NA","6":"4.5","7":"$299.99"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
@@ -260,52 +291,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>0: Integrated 1: Dedicated</p>
 <p>case_when(), str_to_lower() y str_squish() para evitar errores por mayúsculas o espacios, ademas de preservar los valores NA.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df_sel <span class="sc">|&gt;</span> <span class="fu">count</span>(graphics)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 110 × 2
-   graphics                    n
-   &lt;chr&gt;                   &lt;int&gt;
- 1 AMD Integrated Graphics     4
- 2 AMD RADEON RX 540           4
- 3 AMD Radeon                  2
- 4 AMD Radeon Graphics         2
- 5 AMD Radeon RX 7600          1
- 6 Adreno 618                  1
- 7 Dedicated                 850
- 8 GT2 Graphics                1
- 9 GeForce GTX 1650            1
-10 GeForce GTX 1650 Ti         1
-# ℹ 100 more rows</code></pre>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>df_sel <span class="sc">|&gt;</span> <span class="fu">count</span>(graphics)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["graphics"],"name":[1],"type":["chr"],"align":["left"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"AMD Integrated Graphics","2":"4"},{"1":"AMD RADEON RX 540","2":"4"},{"1":"AMD Radeon","2":"2"},{"1":"AMD Radeon Graphics","2":"2"},{"1":"AMD Radeon RX 7600","2":"1"},{"1":"Adreno 618","2":"1"},{"1":"Dedicated","2":"850"},{"1":"GT2 Graphics","2":"1"},{"1":"GeForce GTX 1650","2":"1"},{"1":"GeForce GTX 1650 Ti","2":"1"},{"1":"GeForce RTX 2050","2":"1"},{"1":"GeForce RTX 3050","2":"2"},{"1":"GeForce RTX 3050 Ti","2":"1"},{"1":"GeForce RTX 3070","2":"2"},{"1":"GeForce RTX 3070 Ti,Iris Xe Graphics","2":"1"},{"1":"GeForce RTX 3080","2":"3"},{"1":"GeForce RTX 3080 Ti","2":"1"},{"1":"GeForce RTX 4050","2":"1"},{"1":"HD Graphics, Integrated","2":"1"},{"1":"Integrated","2":"3021"},{"1":"Integrated AMD Radeon™ Graphics","2":"1"},{"1":"Integrated intel IRIS Xe Plus GPU","2":"1"},{"1":"Integrated, Dedicated","2":"22"},{"1":"Intel Arc A370M","2":"2"},{"1":"Intel HD Graphics 5000, Integrated","2":"1"},{"1":"Intel HD Graphics 620, Integrated","2":"1"},{"1":"Intel Iris Xᵉ","2":"1"},{"1":"Intel Iris, Integrated","2":"1"},{"1":"Intel UHD Graphics","2":"4"},{"1":"Intel XE","2":"4"},{"1":"Iris X Graphics","2":"3"},{"1":"Iris Xe","2":"1"},{"1":"Iris Xe Graphics","2":"89"},{"1":"NVIDIA GeForce GTX 1650 4GB","2":"1"},{"1":"NVIDIA GeForce RTX2060","2":"1"},{"1":"NVIDIA RTX 2060","2":"1"},{"1":"NVIDIA RTX3070","2":"1"},{"1":"NVIDIA® GeForce RTX™ 4060","2":"1"},{"1":"Nvidia GeForce GTX 1650 Ti","2":"3"},{"1":"Nvidia GeForce MX250","2":"4"},{"1":"Nvidia GeForce MX350","2":"1"},{"1":"Nvidia GeForce MX450","2":"1"},{"1":"Nvidia GeForce MX550","2":"1"},{"1":"Nvidia GeForce RTX 2050","2":"2"},{"1":"Nvidia GeForce RTX 2070","2":"1"},{"1":"Nvidia GeForce RTX 2070 Super","2":"1"},{"1":"Nvidia GeForce RTX 3050","2":"11"},{"1":"Nvidia GeForce RTX 3050 Ti","2":"24"},{"1":"Nvidia GeForce RTX 3060","2":"6"},{"1":"Nvidia GeForce RTX 3070","2":"4"},{"1":"Nvidia GeForce RTX 3070 Ti","2":"2"},{"1":"Nvidia GeForce RTX 3080","2":"2"},{"1":"Nvidia GeForce RTX 3080 Ti","2":"1"},{"1":"Nvidia GeForce RTX 4050","2":"10"},{"1":"Nvidia GeForce RTX 4060","2":"13"},{"1":"Nvidia GeForce RTX 4070","2":"30"},{"1":"Nvidia GeForce RTX 4070, Dedicated","2":"1"},{"1":"Nvidia GeForce RTX 4080","2":"4"},{"1":"Nvidia GeForce RTX 4090","2":"17"},{"1":"Nvidia GeForce RTX A500","2":"8"},{"1":"Nvidia Quadro RTX 3000","2":"6"},{"1":"Nvidia Quadro T2000","2":"2"},{"1":"Nvidia Quadro T550","2":"3"},{"1":"Nvidia RTX 2000 Ada","2":"5"},{"1":"Nvidia RTX 4000 Ada","2":"1"},{"1":"Nvidia RTX A1000","2":"7"},{"1":"Nvidia RTX A2000","2":"7"},{"1":"Nvidia RTX A3000","2":"20"},{"1":"Nvidia RTX A4000","2":"2"},{"1":"Nvidia RTX A4500","2":"4"},{"1":"Nvidia RTX A5500","2":"2"},{"1":"Nvidia T1200","2":"9"},{"1":"QN20-M1-R","2":"2"},{"1":"Quadro RTX 4000 with Max-Q Design, 8GB GDDR6","2":"1"},{"1":"Quadro T500","2":"1"},{"1":"RTX 2060","2":"1"},{"1":"RTX 2070 Super","2":"1"},{"1":"RTX 3050","2":"2"},{"1":"RTX 3050 Ti","2":"2"},{"1":"RTX 3060","2":"5"},{"1":"RTX 3070","2":"1"},{"1":"RTX 3070 Ti","2":"1"},{"1":"RTX 3070Ti","2":"1"},{"1":"RTX 3080 Ti","2":"3"},{"1":"RTX 3500 Ada","2":"1"},{"1":"RTX 4050","2":"1"},{"1":"RTX 4060","2":"1"},{"1":"RTX 4070","2":"2"},{"1":"RTX 4080","2":"1"},{"1":"RTX A1000","2":"6"},{"1":"RTX A2000","2":"6"},{"1":"RTX A2000,UHD Graphics","2":"1"},{"1":"RTX A3000","2":"3"},{"1":"RTX A500","2":"5"},{"1":"RTX A5000,UHD Graphics","2":"2"},{"1":"RTX T600","2":"2"},{"1":"RTX2050","2":"1"},{"1":"Radeon 680M","2":"2"},{"1":"Radeon 680M Graphics","2":"5"},{"1":"Radeon Graphics","2":"20"},{"1":"Shared, Integrated","2":"1"},{"1":"T1200","2":"2"},{"1":"T500,HD Graphics, Dedicated","2":"1"},{"1":"T500,Iris Xe Graphics","2":"3"},{"1":"T550","2":"8"},{"1":"UHD Graphics","2":"29"},{"1":"UHD Graphics 600","2":"1"},{"1":"UHD Graphics 610","2":"3"},{"1":"shared","2":"1"},{"1":"NA","2":"65"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_sel <span class="sc">|&gt;</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">graphics =</span> <span class="fu">case_when</span>(</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_to_lower</span>(<span class="fu">str_squish</span>(graphics)) <span class="sc">==</span> <span class="st">"integrated"</span> <span class="sc">~</span> <span class="dv">0</span>L,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(graphics) <span class="sc">~</span> <span class="dv">1</span>L,</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_integer_</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="sc">|&gt;</span> <span class="fu">count</span>(graphics)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 2
-  graphics     n
-     &lt;int&gt; &lt;int&gt;
-1        0  3021
-2        1  1360
-3       NA    65</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 7
-  screen_size  harddisk ram   graphics cpu_speed rating price    
-  &lt;chr&gt;        &lt;chr&gt;    &lt;chr&gt;    &lt;int&gt; &lt;chr&gt;      &lt;dbl&gt; &lt;chr&gt;    
-1 14 Inches    1000 GB  8 GB         0 1.2 GHz     NA   $589.99  
-2 15.6 Inches  1000 GB  64 GB        0 &lt;NA&gt;         4.5 $999.99  
-3 15.66 Inches &lt;NA&gt;     32 GB        1 1.8 GHz      5   $1,599.00
-4 13.3 Inches  256 GB   8 GB         0 &lt;NA&gt;         4.8 $689.99  
-5 15.3 Inches  256 GB   8 GB         0 &lt;NA&gt;         4.8 $1,144.48
-6 15.6 Inches  128 GB   8 GB         0 &lt;NA&gt;         4.5 $299.99  </code></pre>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_sel <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">graphics =</span> <span class="fu">case_when</span>(</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_to_lower</span>(<span class="fu">str_squish</span>(graphics)) <span class="sc">==</span> <span class="st">"integrated"</span> <span class="sc">~</span> <span class="dv">0</span>L,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(graphics) <span class="sc">~</span> <span class="dv">1</span>L,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_integer_</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="sc">|&gt;</span> <span class="fu">count</span>(graphics)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["graphics"],"name":[1],"type":["int"],"align":["right"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"0","2":"3021"},{"1":"1","2":"1360"},{"1":"NA","2":"65"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["screen_size"],"name":[1],"type":["chr"],"align":["left"]},{"label":["harddisk"],"name":[2],"type":["chr"],"align":["left"]},{"label":["ram"],"name":[3],"type":["chr"],"align":["left"]},{"label":["graphics"],"name":[4],"type":["int"],"align":["right"]},{"label":["cpu_speed"],"name":[5],"type":["chr"],"align":["left"]},{"label":["rating"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["price"],"name":[7],"type":["chr"],"align":["left"]}],"data":[{"1":"14 Inches","2":"1000 GB","3":"8 GB","4":"0","5":"1.2 GHz","6":"NA","7":"$589.99"},{"1":"15.6 Inches","2":"1000 GB","3":"64 GB","4":"0","5":"NA","6":"4.5","7":"$999.99"},{"1":"15.66 Inches","2":"NA","3":"32 GB","4":"1","5":"1.8 GHz","6":"5.0","7":"$1,599.00"},{"1":"13.3 Inches","2":"256 GB","3":"8 GB","4":"0","5":"NA","6":"4.8","7":"$689.99"},{"1":"15.3 Inches","2":"256 GB","3":"8 GB","4":"0","5":"NA","6":"4.8","7":"$1,144.48"},{"1":"15.6 Inches","2":"128 GB","3":"8 GB","4":"0","5":"NA","6":"4.5","7":"$299.99"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
@@ -313,75 +339,82 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="limpieza-de-letras-y-simbolos">Limpieza de letras y simbolos</h2>
 <p>Todas las variables utilizan unidades y estan en formato txt, lo que se hara es borrar las letras y simbolos, y unificar los tipos de datos con parse_number</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Limpiamos símbolos/letras y estandarizamos unidades a tipo numérico (&lt;dbl&gt;)</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">screen_size =</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(screen_size)),</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">harddisk =</span> <span class="fu">case_when</span>(</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(<span class="fu">str_to_upper</span>(<span class="fu">as.character</span>(harddisk)), <span class="st">"TB"</span>) <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(harddisk)) <span class="sc">*</span> <span class="dv">1000</span>,</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(<span class="fu">str_to_upper</span>(<span class="fu">as.character</span>(harddisk)), <span class="st">"MB"</span>) <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(harddisk)) <span class="sc">/</span> <span class="dv">1000</span>,</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(harddisk))</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">ram =</span> <span class="fu">case_when</span>(</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(<span class="fu">str_to_upper</span>(<span class="fu">as.character</span>(ram)), <span class="st">"TB"</span>) <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(ram)) <span class="sc">*</span> <span class="dv">1000</span>,</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(<span class="fu">str_to_upper</span>(<span class="fu">as.character</span>(ram)), <span class="st">"MB"</span>) <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(ram)) <span class="sc">/</span> <span class="dv">1000</span>,</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(ram))</span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">cpu_speed =</span> <span class="fu">case_when</span>(</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(<span class="fu">str_to_upper</span>(<span class="fu">as.character</span>(cpu_speed)), <span class="st">"MHZ"</span>) <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(cpu_speed)) <span class="sc">/</span> <span class="dv">1000</span>,</span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(cpu_speed))</span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">price =</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(price))</span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 7
-  screen_size harddisk   ram graphics cpu_speed rating price
-        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
-1        14       1000     8        0       1.2   NA    590.
-2        15.6     1000    64        0      NA      4.5 1000.
-3        15.7       NA    32        1       1.8    5   1599 
-4        13.3      256     8        0      NA      4.8  690.
-5        15.3      256     8        0      NA      4.8 1144.
-6        15.6      128     8        0      NA      4.5  300.</code></pre>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">screen_size =</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(screen_size)),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">harddisk =</span> <span class="fu">case_when</span>(</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(<span class="fu">str_to_upper</span>(<span class="fu">as.character</span>(harddisk)), <span class="st">"TB"</span>) <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(harddisk)) <span class="sc">*</span> <span class="dv">1000</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(<span class="fu">str_to_upper</span>(<span class="fu">as.character</span>(harddisk)), <span class="st">"MB"</span>) <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(harddisk)) <span class="sc">/</span> <span class="dv">1000</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(harddisk))</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">ram =</span> <span class="fu">case_when</span>(</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(<span class="fu">str_to_upper</span>(<span class="fu">as.character</span>(ram)), <span class="st">"TB"</span>) <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(ram)) <span class="sc">*</span> <span class="dv">1000</span>,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(<span class="fu">str_to_upper</span>(<span class="fu">as.character</span>(ram)), <span class="st">"MB"</span>) <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(ram)) <span class="sc">/</span> <span class="dv">1000</span>,</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(ram))</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">cpu_speed =</span> <span class="fu">case_when</span>(</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(<span class="fu">str_to_upper</span>(<span class="fu">as.character</span>(cpu_speed)), <span class="st">"MHZ"</span>) <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(cpu_speed)) <span class="sc">/</span> <span class="dv">1000</span>,</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(cpu_speed))</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">price =</span> <span class="fu">parse_number</span>(<span class="fu">as.character</span>(price))</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["screen_size"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["harddisk"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["ram"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["graphics"],"name":[4],"type":["int"],"align":["right"]},{"label":["cpu_speed"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["rating"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["price"],"name":[7],"type":["dbl"],"align":["right"]}],"data":[{"1":"14.00","2":"1000","3":"8","4":"0","5":"1.2","6":"NA","7":"589.99"},{"1":"15.60","2":"1000","3":"64","4":"0","5":"NA","6":"4.5","7":"999.99"},{"1":"15.66","2":"NA","3":"32","4":"1","5":"1.8","6":"5.0","7":"1599.00"},{"1":"13.30","2":"256","3":"8","4":"0","5":"NA","6":"4.8","7":"689.99"},{"1":"15.30","2":"256","3":"8","4":"0","5":"NA","6":"4.8","7":"1144.48"},{"1":"15.60","2":"128","3":"8","4":"0","5":"NA","6":"4.5","7":"299.99"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
 <section id="moda-de-graphics-e-imputación-valores" class="level2">
 <h2 class="anchored" data-anchor-id="moda-de-graphics-e-imputación-valores">Moda de “graphics” e imputación valores</h2>
-<p>Para eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 850 dedicados.</p>
+<p>Para eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 1360 dedicados.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span> </span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">graphics =</span> <span class="fu">replace_na</span>(graphics, <span class="dv">0</span>))</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="sc">|&gt;</span> <span class="fu">count</span>(graphics)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 2
-  graphics     n
-     &lt;int&gt; &lt;int&gt;
-1        0  3086
-2        1  1360</code></pre>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span> </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">graphics =</span> <span class="fu">replace_na</span>(graphics, <span class="dv">0</span>))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="sc">|&gt;</span> <span class="fu">count</span>(graphics)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["graphics"],"name":[1],"type":["int"],"align":["right"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"0","2":"3086"},{"1":"1","2":"1360"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
 <section id="verficacion-de-duplicados" class="level2">
 <h2 class="anchored" data-anchor-id="verficacion-de-duplicados">Verficacion de duplicados</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>filas_antes <span class="ot">&lt;-</span> (<span class="fu">nrow</span>(df_limpio))</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span> </span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>()</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>filas_despues <span class="ot">&lt;-</span> <span class="fu">nrow</span>(df_limpio)</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(filas_antes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>filas_antes <span class="ot">&lt;-</span> (<span class="fu">nrow</span>(df_limpio))</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span> </span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>()</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>filas_despues <span class="ot">&lt;-</span> <span class="fu">nrow</span>(df_limpio)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(filas_antes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4446</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">nrow</span>(df_limpio))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">nrow</span>(df_limpio))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2547</code></pre>
 </div>
@@ -391,25 +424,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="imputacion-en-harddisk">Imputacion en harddisk</h2>
 <p>Se calcula el promedio y se reemplazan los valores NA por el resultado</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Promedio de harddisk sin valores faltantes</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>promedio_harddisk <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>harddisk, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Reemplazo por el promedio calculado</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">harddisk =</span> <span class="fu">replace_na</span>(harddisk, promedio_harddisk))</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Verifición</span></span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 7
-  screen_size harddisk   ram graphics cpu_speed rating price
-        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
-1        14       1000     8        0       1.2   NA    590.
-2        15.6     1000    64        0      NA      4.5 1000.
-3        15.7      874    32        1       1.8    5   1599 
-4        13.3      256     8        0      NA      4.8  690.
-5        15.3      256     8        0      NA      4.8 1144.
-6        15.6      128     8        0      NA      4.5  300.</code></pre>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>promedio_harddisk <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>harddisk, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">harddisk =</span> <span class="fu">replace_na</span>(harddisk, promedio_harddisk))</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["screen_size"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["harddisk"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["ram"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["graphics"],"name":[4],"type":["int"],"align":["right"]},{"label":["cpu_speed"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["rating"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["price"],"name":[7],"type":["dbl"],"align":["right"]}],"data":[{"1":"14.00","2":"1000","3":"8","4":"0","5":"1.2","6":"NA","7":"589.99"},{"1":"15.60","2":"1000","3":"64","4":"0","5":"NA","6":"4.5","7":"999.99"},{"1":"15.66","2":"874","3":"32","4":"1","5":"1.8","6":"5.0","7":"1599.00"},{"1":"13.30","2":"256","3":"8","4":"0","5":"NA","6":"4.8","7":"689.99"},{"1":"15.30","2":"256","3":"8","4":"0","5":"NA","6":"4.8","7":"1144.48"},{"1":"15.60","2":"128","3":"8","4":"0","5":"NA","6":"4.5","7":"299.99"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
@@ -417,8 +446,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="verificacion-de-outlayers-en-cpu_speed">Verificacion de outlayers en cpu_speed</h2>
 <p>Se detectaron valores atipicos al intentar imputar, asique se realizara una verificacion y una posterior correcion</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Ver mínimo, mediana, media y máximo</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(df_limpio<span class="sc">$</span>cpu_speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(df_limpio<span class="sc">$</span>cpu_speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
    0.90    1.80    2.50   40.02    3.50 9120.00    2217 </code></pre>
@@ -429,9 +460,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="correcion-de-anomalias">Correcion de anomalias</h2>
 <p>Se detectan valores imposibles de cpu_speed (9120 ghz), se los convertirá en NA a valores mayores a 6 ghz, que es el rango comercial habitual</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cpu_speed =</span> <span class="fu">if_else</span>(cpu_speed <span class="sc">&gt;</span> <span class="dv">6</span>, <span class="cn">NA_real_</span>, cpu_speed))</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(df_limpio<span class="sc">$</span>cpu_speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cpu_speed =</span> <span class="fu">if_else</span>(cpu_speed <span class="sc">&gt;</span> <span class="dv">6</span>, <span class="cn">NA_real_</span>, cpu_speed))</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(df_limpio<span class="sc">$</span>cpu_speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
   0.900   1.800   2.500   2.698   3.500   5.600    2219 </code></pre>
@@ -442,23 +476,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="imputacion-de-cpu_speed">Imputacion de cpu_speed</h2>
 <p>se calcula el promedio y se reemplzarán valores NA con el resultado</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>promedio_cpu <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>cpu_speed, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Reemplazar los valores NA</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cpu_speed =</span> <span class="fu">replace_na</span>(cpu_speed, promedio_cpu))</span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 7
-  screen_size harddisk   ram graphics cpu_speed rating price
-        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
-1        14       1000     8        0       1.2   NA    590.
-2        15.6     1000    64        0       2.7    4.5 1000.
-3        15.7      874    32        1       1.8    5   1599 
-4        13.3      256     8        0       2.7    4.8  690.
-5        15.3      256     8        0       2.7    4.8 1144.
-6        15.6      128     8        0       2.7    4.5  300.</code></pre>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>promedio_cpu <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>cpu_speed, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cpu_speed =</span> <span class="fu">replace_na</span>(cpu_speed, promedio_cpu))</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["screen_size"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["harddisk"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["ram"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["graphics"],"name":[4],"type":["int"],"align":["right"]},{"label":["cpu_speed"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["rating"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["price"],"name":[7],"type":["dbl"],"align":["right"]}],"data":[{"1":"14.00","2":"1000","3":"8","4":"0","5":"1.2","6":"NA","7":"589.99"},{"1":"15.60","2":"1000","3":"64","4":"0","5":"2.7","6":"4.5","7":"999.99"},{"1":"15.66","2":"874","3":"32","4":"1","5":"1.8","6":"5.0","7":"1599.00"},{"1":"13.30","2":"256","3":"8","4":"0","5":"2.7","6":"4.8","7":"689.99"},{"1":"15.30","2":"256","3":"8","4":"0","5":"2.7","6":"4.8","7":"1144.48"},{"1":"15.60","2":"128","3":"8","4":"0","5":"2.7","6":"4.5","7":"299.99"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
@@ -466,13 +498,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="imputacion-de-screen_size">Imputacion de screen_size</h2>
 <p>se calcula el promedio y se reemplazan los valores NA</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>promedio_screen <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>screen_size, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Reemplazar los valores NA</span></span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">screen_size =</span> <span class="fu">replace_na</span>(screen_size, promedio_screen))</span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(df_limpio<span class="sc">$</span>screen_size))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>promedio_screen <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>screen_size, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">screen_size =</span> <span class="fu">replace_na</span>(screen_size, promedio_screen))</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(df_limpio<span class="sc">$</span>screen_size))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0</code></pre>
 </div>
@@ -481,23 +515,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="imputacion-de-ram" class="level2">
 <h2 class="anchored" data-anchor-id="imputacion-de-ram">imputacion de ram</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>promedio_ram <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>ram, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Reemplazar los valores NA</span></span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ram =</span> <span class="fu">replace_na</span>(ram, promedio_ram))</span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 7
-  screen_size harddisk   ram graphics cpu_speed rating price
-        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
-1        14       1000     8        0       1.2   NA    590.
-2        15.6     1000    64        0       2.7    4.5 1000.
-3        15.7      874    32        1       1.8    5   1599 
-4        13.3      256     8        0       2.7    4.8  690.
-5        15.3      256     8        0       2.7    4.8 1144.
-6        15.6      128     8        0       2.7    4.5  300.</code></pre>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>promedio_ram <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>ram, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ram =</span> <span class="fu">replace_na</span>(ram, promedio_ram))</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["screen_size"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["harddisk"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["ram"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["graphics"],"name":[4],"type":["int"],"align":["right"]},{"label":["cpu_speed"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["rating"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["price"],"name":[7],"type":["dbl"],"align":["right"]}],"data":[{"1":"14.00","2":"1000","3":"8","4":"0","5":"1.2","6":"NA","7":"589.99"},{"1":"15.60","2":"1000","3":"64","4":"0","5":"2.7","6":"4.5","7":"999.99"},{"1":"15.66","2":"874","3":"32","4":"1","5":"1.8","6":"5.0","7":"1599.00"},{"1":"13.30","2":"256","3":"8","4":"0","5":"2.7","6":"4.8","7":"689.99"},{"1":"15.30","2":"256","3":"8","4":"0","5":"2.7","6":"4.8","7":"1144.48"},{"1":"15.60","2":"128","3":"8","4":"0","5":"2.7","6":"4.5","7":"299.99"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
@@ -505,82 +537,77 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="imputacion-de-rating">Imputacion de rating</h2>
 <p>se reemplazaran los valores NA por el promedio</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>promedio_rating <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>rating, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Reemplazar los valores NA</span></span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rating =</span> <span class="fu">replace_na</span>(rating, promedio_rating))</span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 7
-  screen_size harddisk   ram graphics cpu_speed rating price
-        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
-1        14       1000     8        0       1.2    4.1  590.
-2        15.6     1000    64        0       2.7    4.5 1000.
-3        15.7      874    32        1       1.8    5   1599 
-4        13.3      256     8        0       2.7    4.8  690.
-5        15.3      256     8        0       2.7    4.8 1144.
-6        15.6      128     8        0       2.7    4.5  300.</code></pre>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>promedio_rating <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>rating, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rating =</span> <span class="fu">replace_na</span>(rating, promedio_rating))</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["screen_size"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["harddisk"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["ram"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["graphics"],"name":[4],"type":["int"],"align":["right"]},{"label":["cpu_speed"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["rating"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["price"],"name":[7],"type":["dbl"],"align":["right"]}],"data":[{"1":"14.00","2":"1000","3":"8","4":"0","5":"1.2","6":"4.1","7":"589.99"},{"1":"15.60","2":"1000","3":"64","4":"0","5":"2.7","6":"4.5","7":"999.99"},{"1":"15.66","2":"874","3":"32","4":"1","5":"1.8","6":"5.0","7":"1599.00"},{"1":"13.30","2":"256","3":"8","4":"0","5":"2.7","6":"4.8","7":"689.99"},{"1":"15.30","2":"256","3":"8","4":"0","5":"2.7","6":"4.8","7":"1144.48"},{"1":"15.60","2":"128","3":"8","4":"0","5":"2.7","6":"4.5","7":"299.99"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
 <section id="imputacion-de-price" class="level2">
 <h2 class="anchored" data-anchor-id="imputacion-de-price">Imputacion de price</h2>
-<p>se reemplazan los NA por el promedio de price</p>
+<p>se reemplazan los NA por el promedio de price y se estandarizan los decimales a 2</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>promedio_price <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>price, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Reemplazar los valores NA</span></span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">price =</span> <span class="fu">replace_na</span>(price, promedio_price))</span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 7
-  screen_size harddisk   ram graphics cpu_speed rating price
-        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
-1        14       1000     8        0       1.2    4.1  590.
-2        15.6     1000    64        0       2.7    4.5 1000.
-3        15.7      874    32        1       1.8    5   1599 
-4        13.3      256     8        0       2.7    4.8  690.
-5        15.3      256     8        0       2.7    4.8 1144.
-6        15.6      128     8        0       2.7    4.5  300.</code></pre>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>promedio_price <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(df_limpio<span class="sc">$</span>price, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">price =</span> <span class="fu">replace_na</span>(price, promedio_price),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">price =</span> <span class="fu">round</span>(price, <span class="dv">2</span>)</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_limpio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["screen_size"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["harddisk"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["ram"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["graphics"],"name":[4],"type":["int"],"align":["right"]},{"label":["cpu_speed"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["rating"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["price"],"name":[7],"type":["dbl"],"align":["right"]}],"data":[{"1":"14.00","2":"1000","3":"8","4":"0","5":"1.2","6":"4.1","7":"589.99"},{"1":"15.60","2":"1000","3":"64","4":"0","5":"2.7","6":"4.5","7":"999.99"},{"1":"15.66","2":"874","3":"32","4":"1","5":"1.8","6":"5.0","7":"1599.00"},{"1":"13.30","2":"256","3":"8","4":"0","5":"2.7","6":"4.8","7":"689.99"},{"1":"15.30","2":"256","3":"8","4":"0","5":"2.7","6":"4.8","7":"1144.48"},{"1":"15.60","2":"128","3":"8","4":"0","5":"2.7","6":"4.5","7":"299.99"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
 <section id="verificacion-de-valores-faltantes" class="level2">
 <h2 class="anchored" data-anchor-id="verificacion-de-valores-faltantes">verificacion de valores faltantes</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"cantidad de valores NA:"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"cantidad de valores NA:"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "cantidad de valores NA:"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(df_limpio))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(df_limpio))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0</code></pre>
 </div>
 </div>
 </section>
-<section id="verificacion-de-duplicados-y-guardado-de-datos-procesados" class="level2">
-<h2 class="anchored" data-anchor-id="verificacion-de-duplicados-y-guardado-de-datos-procesados">Verificacion de duplicados y guardado de datos procesados</h2>
-<p>Se examinará y eliminarán las filas exactamente duplicadas con distint(), luego se creará el archivo “datos procesados” y se guardará df_limpio</p>
+<section id="guardado-de-datos-procesados" class="level2">
+<h2 class="anchored" data-anchor-id="guardado-de-datos-procesados">Guardado de datos procesados</h2>
+<p>Se creará el archivo “datos procesados” y se guardará df_limpio</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>filas_antes <span class="ot">&lt;-</span> <span class="fu">nrow</span>(df_limpio)</span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>filas_antes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2547</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>()</span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>filas_despues <span class="ot">&lt;-</span> <span class="fu">nrow</span>(df_limpio)</span>
-<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>filas_despues</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2546</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"datos procesados"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(df_limpio, <span class="st">"datos procesados/laptops_limpio.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"datos procesados"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(df_limpio, <span class="st">"datos procesados/laptops_limpio.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 
 
