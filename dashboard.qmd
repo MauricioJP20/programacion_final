@@ -171,3 +171,10 @@ tabla_frecuencias <- dataset |>
 
 kable(tabla_frecuencias, digits = 2)
 ```
+
+# Datos
+
+```{r}
+#| title: "Tabla completa"
+datatable(dataset, options = list(pageLength = 10))
+```
