@@ -371,6 +371,7 @@ plot_ly(
 #| title: "Equipos Filtrados en Tiempo Real"
 datatable(
   shared_laptops,
+  style = "bootstrap5",
   options = list(pageLength = 5, dom = "ftp"),
   rownames = FALSE
 )
