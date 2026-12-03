@@ -4,7 +4,7 @@ author: "Mauricio Jurado"
 format:
   dashboard:
     orientation: rows
-    theme: cosmo
+    theme: darkly
 ---
 
 ```{r}

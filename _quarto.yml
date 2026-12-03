@@ -1,0 +1,14 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "EDA de Laptops en Amazon"
+  navbar:
+    left:
+      - href: dashboard.qmd
+        text: "Dashboard"
+      - href: Analisis_Exploratorio_de_Datos.qmd
+        text: "Análisis Exploratorio (EDA)"
+      - href: "descarga y limpieza.qmd"
+        text: "Limpieza de Datos"
