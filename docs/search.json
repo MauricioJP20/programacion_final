@@ -42,18 +42,25 @@
     "text": "Binarización de la variable “graphics”\nSe transforma la variable “graphics” a binario para facilitar su uso en el análisis estadístico.\n0: Integrated 1: Dedicated\ncase_when(), str_to_lower() y str_squish() para evitar errores por mayúsculas o espacios, ademas de preservar los valores NA.\n\ndf_sel |&gt; count(graphics)\n\n# A tibble: 110 × 2\n   graphics                    n\n   &lt;chr&gt;                   &lt;int&gt;\n 1 AMD Integrated Graphics     4\n 2 AMD RADEON RX 540           4\n 3 AMD Radeon                  2\n 4 AMD Radeon Graphics         2\n 5 AMD Radeon RX 7600          1\n 6 Adreno 618                  1\n 7 Dedicated                 850\n 8 GT2 Graphics                1\n 9 GeForce GTX 1650            1\n10 GeForce GTX 1650 Ti         1\n# ℹ 100 more rows\n\ndf_limpio &lt;- df_sel |&gt;\n  mutate(\n    graphics = case_when(\n      str_to_lower(str_squish(graphics)) == \"integrated\" ~ 0L,\n      str_to_lower(str_squish(graphics)) == \"dedicated\" ~ 1L,\n      TRUE ~ NA_integer_\n    )\n  )\n\ndf_limpio |&gt; count(graphics)\n\n# A tibble: 3 × 2\n  graphics     n\n     &lt;int&gt; &lt;int&gt;\n1        0  3021\n2        1   850\n3       NA   575\n\nhead(df_limpio)\n\n# A tibble: 6 × 7\n  screen_size  harddisk ram   graphics cpu_speed rating price    \n  &lt;chr&gt;        &lt;chr&gt;    &lt;chr&gt;    &lt;int&gt; &lt;chr&gt;      &lt;dbl&gt; &lt;chr&gt;    \n1 14 Inches    1000 GB  8 GB         0 1.2 GHz     NA   $589.99  \n2 15.6 Inches  1000 GB  64 GB        0 &lt;NA&gt;         4.5 $999.99  \n3 15.66 Inches &lt;NA&gt;     32 GB        1 1.8 GHz      5   $1,599.00\n4 13.3 Inches  256 GB   8 GB         0 &lt;NA&gt;         4.8 $689.99  \n5 15.3 Inches  256 GB   8 GB         0 &lt;NA&gt;         4.8 $1,144.48\n6 15.6 Inches  128 GB   8 GB         0 &lt;NA&gt;         4.5 $299.99"
   },
   {
-    "objectID": "descarga y limpieza.html#promedio-de-graphics-e-imputación-valores",
-    "href": "descarga y limpieza.html#promedio-de-graphics-e-imputación-valores",
-    "title": "descarga y limpieza",
-    "section": "Promedio de “graphics” e imputación valores",
-    "text": "Promedio de “graphics” e imputación valores\nPara eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 850 dedicados.\n\ndf_limpio &lt;- df_limpio |&gt; \n  mutate(graphics = replace_na(graphics, 0))\ndf_limpio |&gt; count(graphics)\n\n# A tibble: 2 × 2\n  graphics     n\n     &lt;int&gt; &lt;int&gt;\n1        0  3596\n2        1   850"
-  },
-  {
     "objectID": "descarga y limpieza.html#limpieza-de-letras-y-simbolos",
     "href": "descarga y limpieza.html#limpieza-de-letras-y-simbolos",
     "title": "descarga y limpieza",
     "section": "Limpieza de letras y simbolos",
     "text": "Limpieza de letras y simbolos\nTodas las variables utilizan unidades y estan en formato txt, lo que se hara es borrar las letras y simbolos, y unificar los tipos de datos con parse_number\n\n# Limpiamos símbolos/letras y estandarizamos unidades a tipo numérico (&lt;dbl&gt;)\ndf_limpio &lt;- df_limpio |&gt;\n  mutate(\n    screen_size = parse_number(as.character(screen_size)),\n    \n    harddisk = case_when(\n      str_detect(str_to_upper(as.character(harddisk)), \"TB\") ~ parse_number(as.character(harddisk)) * 1000,\n      str_detect(str_to_upper(as.character(harddisk)), \"MB\") ~ parse_number(as.character(harddisk)) / 1000,\n      TRUE ~ parse_number(as.character(harddisk))\n    ),\n    \n    ram = case_when(\n      str_detect(str_to_upper(as.character(ram)), \"TB\") ~ parse_number(as.character(ram)) * 1000,\n      str_detect(str_to_upper(as.character(ram)), \"MB\") ~ parse_number(as.character(ram)) / 1000,\n      TRUE ~ parse_number(as.character(ram))\n    ),\n    \n    cpu_speed = case_when(\n      str_detect(str_to_upper(as.character(cpu_speed)), \"MHZ\") ~ parse_number(as.character(cpu_speed)) / 1000,\n      TRUE ~ parse_number(as.character(cpu_speed))\n    ),\n    \n    price = parse_number(as.character(price))\n  )\n\nhead(df_limpio)\n\n# A tibble: 6 × 7\n  screen_size harddisk   ram graphics cpu_speed rating price\n        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;\n1        14       1000     8        0       1.2   NA    590.\n2        15.6     1000    64        0      NA      4.5 1000.\n3        15.7       NA    32        1       1.8    5   1599 \n4        13.3      256     8        0      NA      4.8  690.\n5        15.3      256     8        0      NA      4.8 1144.\n6        15.6      128     8        0      NA      4.5  300."
+  },
+  {
+    "objectID": "descarga y limpieza.html#moda-de-graphics-e-imputación-valores",
+    "href": "descarga y limpieza.html#moda-de-graphics-e-imputación-valores",
+    "title": "descarga y limpieza",
+    "section": "Moda de “graphics” e imputación valores",
+    "text": "Moda de “graphics” e imputación valores\nPara eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 850 dedicados.\n\ndf_limpio &lt;- df_limpio |&gt; \n  mutate(graphics = replace_na(graphics, 0))\ndf_limpio |&gt; count(graphics)\n\n# A tibble: 2 × 2\n  graphics     n\n     &lt;int&gt; &lt;int&gt;\n1        0  3596\n2        1   850"
+  },
+  {
+    "objectID": "descarga y limpieza.html#verficacion-de-duplicados",
+    "href": "descarga y limpieza.html#verficacion-de-duplicados",
+    "title": "descarga y limpieza",
+    "section": "Verficacion de duplicados",
+    "text": "Verficacion de duplicados\n\nfilas_antes &lt;- df_limpio |&gt; \n  distinct()\n\nfilas_despues &lt;- nrow(df_limpio)\nprint(nrow(df_limpio))\n\n[1] 4446"
   },
   {
     "objectID": "descarga y limpieza.html#imputacion-en-harddisk",
