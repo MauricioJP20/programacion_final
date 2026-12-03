@@ -1,8 +1,13 @@
 ---
 title: "descarga y limpieza"
 author: "mauricio jurado"
-format: html
-editor: visual
+format: 
+  html: 
+    theme: darkly
+    toc: true
+    code-fold: true
+    df-print: paged 
+
 ---
 
 ## Descarga
