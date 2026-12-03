@@ -142,7 +142,7 @@ ggplot(df_long, aes(y = valor)) +
 
 * **Dispersión de `price`:** El rango intercuartílico se mantiene entre 730,99 y 1.819,49 (mediana de 1.193,72), pero presenta puntos atípicos que llegan hasta 11.261,24.
 
-* **Rango intercuartílico nulo de cpu_speed y rating:** Debido a la alta concentración tras imputar los valores faltantes con el promedio, la distancia entre Q1 y Q3 se reduce a cero, aplastando la caja en una línea horizontal.
+* **Rango intercuartílico nulo de cpu_speed y rating:** Debido a la alta concentración tras imputar los valores faltantes con el promedio, la distancia entre Q1 y Q3 se reducen aplastando la caja en una línea horizontal.
 
 
 ## Distribución de graphics
