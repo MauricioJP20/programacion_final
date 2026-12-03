@@ -20,6 +20,14 @@ dependencias de R:
 install.packages(c("tidyverse", "plotly", "DT", "GGally", "crosstalk", "knitr"))
 ```
 
+Reproducir (copiar y pegar):
+
+git clone [https://github.com/MauricioJP20/programacion_final.git](https://github.com/MauricioJP20/programacion_final.git)
+cd programacion_final
+chmod +x ejecutar_pipeline.sh
+./ejecutar_pipeline.sh
+
+
 Objetivos: 
   - Crear notebook quarto con código R y tidyverse para limpieza (hecho 2/12/26 04:53)
   - Justificar decisiones de limpieza en celdas de texto (hecho 2/12/26 04:53)
