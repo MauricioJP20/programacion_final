@@ -16,6 +16,7 @@ library(knitr)
 library(plotly)
 library(DT)
 library(GGally)
+library(crosstalk)
 
 dataset <- read_csv("datos procesados/laptops_limpio.csv")
 
@@ -254,6 +255,126 @@ ggpairs(
   theme_bw(base_size = 9)
 ```
 
+
+
+# Explorador Interactivo
+
+```{r}
+#| include: false
+datos_filtro <- dataset |>
+  mutate(
+    Tipo_GPU = if_else(graphics == 1, "Dedicada (1)", "Integrada (0)")
+  )
+
+shared_laptops <- SharedData$new(datos_filtro)
+```
+
+## {.sidebar}
+
+Filtrá el catálogo en tiempo real para actualizar los gráficos y el listado de equipos:
+
+```{r}
+filter_checkbox(
+  id = "filtro_gpu",
+  label = "Tipo de Tarjeta Gráfica",
+  sharedData = shared_laptops,
+  group = ~Tipo_GPU
+)
+
+filter_slider(
+  id = "filtro_precio",
+  label = "Rango de Precio (USD)",
+  sharedData = shared_laptops,
+  column = ~price,
+  step = 50,
+  round = TRUE
+)
+
+filter_slider(
+  id = "filtro_ram",
+  label = "Memoria RAM (GB)",
+  sharedData = shared_laptops,
+  column = ~ram,
+  step = 4
+)
+
+filter_slider(
+  id = "filtro_rating",
+  label = "Calificación mínima (Estrellas)",
+  sharedData = shared_laptops,
+  column = ~rating,
+  step = 0.1
+)
+```
+
+## Row {height=55%}
+
+### Column {width=50%}
+
+```{r}
+#| title: "Precio vs. Velocidad de CPU (GHz)"
+plot_ly(
+  data = shared_laptops,
+  x = ~cpu_speed,
+  y = ~price,
+  color = ~Tipo_GPU,
+  colors = c("Integrada (0)" = "#F8766D", "Dedicada (1)" = "#00BFC4"),
+  type = "scatter",
+  mode = "markers",
+  marker = list(opacity = 0.65, size = 7),
+  text = ~paste0(
+    "Precio: USD ", price,
+    "<br>CPU: ", cpu_speed, " GHz",
+    "<br>RAM: ", ram, " GB",
+    "<br>Rating: ", rating, " ★"
+  ),
+  hoverinfo = "text"
+) |>
+  layout(
+    xaxis = list(title = "Velocidad de CPU (GHz)"),
+    yaxis = list(title = "Precio (USD)"),
+    legend = list(orientation = "h", y = 1.12)
+  )
+```
+
+### Column {width=50%}
+
+```{r}
+#| title: "Precio vs. Calificación de Usuarios"
+plot_ly(
+  data = shared_laptops,
+  x = ~rating,
+  y = ~price,
+  color = ~Tipo_GPU,
+  colors = c("Integrada (0)" = "#F8766D", "Dedicada (1)" = "#00BFC4"),
+  type = "scatter",
+  mode = "markers",
+  marker = list(opacity = 0.65, size = 7),
+  text = ~paste0(
+    "Precio: USD ", price,
+    "<br>Rating: ", rating, " ★",
+    "<br>Disco: ", harddisk, " GB",
+    "<br>Pantalla: ", screen_size, "\""
+  ),
+  hoverinfo = "text"
+) |>
+  layout(
+    xaxis = list(title = "Calificación (Estrellas)"),
+    yaxis = list(title = "Precio (USD)"),
+    showlegend = FALSE
+  )
+```
+
+## Row {height=45%}
+
+```{r}
+#| title: "Equipos Filtrados en Tiempo Real"
+datatable(
+  shared_laptops,
+  options = list(pageLength = 5, dom = "ftp"),
+  rownames = FALSE
+)
+```
 
 
 
