@@ -62,7 +62,7 @@ list(
 ::: {.card title="Presentación del Dataset"}
 Este tablero analiza una muestra depurada de **2.547 laptops comercializadas en Amazon**, obtenida a partir del catálogo *Amazon Laptop Prices*.
 
-Tras el proceso reproducible de limpieza en R (`tidyverse`), se estandarizaron las unidades de almacenamiento, se eliminaron más de 1.000 registros duplicados y se imputaron los valores faltantes (`NA`) mediante la mediana o la moda según la distribución de cada atributo, dejando una base íntegra de **7 variables** listas para el análisis estadístico.
+Tras el proceso reproducible de limpieza en R (tidyverse), se estandarizaron las unidades de almacenamiento, se eliminaron más de 1.000 registros duplicados y se imputaron los valores faltantes (NA) mediante la mediana o la moda, dejando una base íntegra de 7 variables.
 :::
 
 ### Column {width=62%}
@@ -203,5 +203,5 @@ kable(tabla_frecuencias, digits = 2)
 
 ```{r}
 #| title: "Tabla completa"
-datatable(dataset, options = list(pageLength = 10))
+datatable(dataset,style = "bootstrap5", options = list(pageLength = 10))
 ```
