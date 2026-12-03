@@ -15,6 +15,7 @@ library(tidyverse)
 library(knitr)
 library(plotly)
 library(DT)
+library(GGally)
 
 dataset <- read_csv("datos procesados/laptops_limpio.csv")
 
@@ -202,6 +203,60 @@ tabla_frecuencias <- dataset |>
 
 kable(tabla_frecuencias, digits = 2)
 ```
+
+
+# Correlación y Pair Plot
+
+## Row
+
+### Column {width=45%}
+
+```{r}
+#| title: "Matriz de Correlación de Pearson"
+vars_num <- dataset |>
+  select(price, ram, harddisk, cpu_speed, screen_size, rating)
+
+cor_mat <- cor(vars_num, method = "pearson")
+
+cor_df <- as.data.frame(as.table(cor_mat)) |>
+  rename(Var1 = Var1, Var2 = Var2, Correlacion = Freq)
+
+p_cor <- ggplot(cor_df, aes(x = Var1, y = Var2, fill = Correlacion, text = round(Correlacion, 2))) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = round(Correlacion, 2)), color = "black", size = 3.5) +
+  scale_fill_gradient2(
+    low = "#d73027",
+    mid = "#ffffbf",
+    high = "#1a9850",
+    midpoint = 0,
+    limits = c(-1, 1)
+  ) +
+  labs(x = "", y = "", fill = "Pearson (r)") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+
+ggplotly(p_cor, tooltip = c("x", "y", "text"))
+```
+
+### Column {width=55%}
+
+```{r}
+#| title: "Pair Plot de Variables Numéricas"
+#| fig-width: 9
+#| fig-height: 7
+ggpairs(
+  vars_num,
+  progress = FALSE,
+  lower = list(continuous = wrap("points", alpha = 0.25, size = 0.8, color = "steelblue")),
+  diag = list(continuous = wrap("densityDiag", fill = "steelblue", alpha = 0.5)),
+  upper = list(continuous = wrap("cor", size = 3.2))
+) +
+  theme_bw(base_size = 9)
+```
+
+
+
+
 
 # Datos
 
