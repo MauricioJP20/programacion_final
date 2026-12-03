@@ -129,21 +129,8 @@ head(df_limpio)
 ```
 
 
-
-
-## Moda de "graphics" e imputación valores
-
-Para eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 1360 dedicados.
-
-
-```{r}
-#| label: imputacion de moda
-df_limpio <- df_limpio |> 
-  mutate(graphics = replace_na(graphics, 0))
-df_limpio |> count(graphics)
-```
-
 ## Verficacion de duplicados
+
 
 
 ```{r}
@@ -161,7 +148,17 @@ print(nrow(df_limpio))
 
 
 
+## Moda de "graphics" e imputación valores
 
+Para eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 1360 dedicados.
+
+
+```{r}
+#| label: imputacion de moda
+df_limpio <- df_limpio |> 
+  mutate(graphics = replace_na(graphics, 0))
+df_limpio |> count(graphics)
+```
 
 
 ## Imputacion en harddisk
