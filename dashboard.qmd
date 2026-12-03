@@ -4,7 +4,7 @@ author: "Mauricio Jurado"
 format:
   dashboard:
     orientation: rows
-    theme: cosmo
+    theme: darkly
 ---
 
 ```{r}
@@ -21,9 +21,9 @@ dataset <- read_csv("datos procesados/laptops_limpio.csv")
 dataset_cuanti <- dataset |> select(-graphics)
 ```
 
-# Resumen
+# Resumen {scrolling="true"}
 
-## Row {height=20%}
+## Row
 
 ```{r}
 #| content: valuebox
@@ -34,6 +34,7 @@ list(
   value = nrow(dataset)
 )
 ```
+
 ```{r}
 #| content: valuebox
 #| title: "Precio mediano (USD)"
@@ -43,6 +44,7 @@ list(
   value = round(median(dataset$price), 2)
 )
 ```
+
 ```{r}
 #| content: valuebox
 #| title: "RAM mediana (GB)"
@@ -53,7 +55,31 @@ list(
 )
 ```
 
-## Row {height=80%}
+## Row
+
+### Column {width=38%}
+
+::: {.card title="Presentación del Dataset"}
+Este tablero analiza una muestra depurada de **2.547 laptops comercializadas en Amazon**, obtenida a partir del catálogo *Amazon Laptop Prices*.
+
+Tras el proceso reproducible de limpieza en R (`tidyverse`), se estandarizaron las unidades de almacenamiento, se eliminaron más de 1.000 registros duplicados y se imputaron los valores faltantes (`NA`) mediante la mediana o la moda según la distribución de cada atributo, dejando una base íntegra de **7 variables** listas para el análisis estadístico.
+:::
+
+### Column {width=62%}
+
+::: {.card title="Diccionario y Tipos de Variables"}
+| Variable | Tipo de Variable | Unidad / Escala | Descripción |
+| :--- | :--- | :--- | :--- |
+| **`price`** | Numérica continua | Dólares (USD) | Precio de publicación del equipo en la tienda. |
+| **`ram`** | Numérica discreta | Gigabytes (GB) | Capacidad de memoria RAM instalada. |
+| **`harddisk`** | Numérica discreta | Gigabytes (GB) | Capacidad de almacenamiento interno (unificada en GB). |
+| **`cpu_speed`** | Numérica continua | Gigahercios (GHz) | Frecuencia de reloj del procesador. |
+| **`screen_size`** | Numérica continua | Pulgadas (`"`) | Tamaño diagonal de la pantalla. |
+| **`rating`** | Numérica continua | Estrellas (1 a 5) | Calificación promedio otorgada por compradores. |
+| **`graphics`** | Categórica nominal (binaria) | Binaria (`0` / `1`) | Tipo de tarjeta gráfica: `0` = Integrada, `1` = Dedicada. |
+:::
+
+## Row
 
 ### Column {width=60%}
 
@@ -76,6 +102,7 @@ p_gpu_bar <- dataset |>
   ggplot(aes(x = Tipo_GPU, fill = Tipo_GPU)) +
   geom_bar() +
   scale_fill_manual(values = c("Integrada (0)" = "#F8766D", "Dedicada (1)" = "#00BFC4")) +
+  labs(x = "Tipo de Gráfica", y = "Cantidad") +
   theme_minimal() +
   theme(legend.position = "none")
 
