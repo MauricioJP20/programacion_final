@@ -145,10 +145,13 @@ df_limpio |> count(graphics)
 ```{r}
 #| label: eliminacion de duplicados
 
-filas_antes <- df_limpio |> 
+filas_antes <- (nrow(df_limpio))
+
+df_limpio <- df_limpio |> 
   distinct()
 
 filas_despues <- nrow(df_limpio)
+print(filas_antes)
 print(nrow(df_limpio))
 ```
 
