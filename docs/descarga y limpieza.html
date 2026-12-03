@@ -168,8 +168,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#selección-de-columnas" id="toc-selección-de-columnas" class="nav-link" data-scroll-target="#selección-de-columnas">Selección de columnas</a></li>
   <li><a href="#binarización-de-la-variable-graphics" id="toc-binarización-de-la-variable-graphics" class="nav-link" data-scroll-target="#binarización-de-la-variable-graphics">Binarización de la variable “graphics”</a></li>
   <li><a href="#limpieza-de-letras-y-simbolos" id="toc-limpieza-de-letras-y-simbolos" class="nav-link" data-scroll-target="#limpieza-de-letras-y-simbolos">Limpieza de letras y simbolos</a></li>
-  <li><a href="#moda-de-graphics-e-imputación-valores" id="toc-moda-de-graphics-e-imputación-valores" class="nav-link" data-scroll-target="#moda-de-graphics-e-imputación-valores">Moda de “graphics” e imputación valores</a></li>
   <li><a href="#verficacion-de-duplicados" id="toc-verficacion-de-duplicados" class="nav-link" data-scroll-target="#verficacion-de-duplicados">Verficacion de duplicados</a></li>
+  <li><a href="#moda-de-graphics-e-imputación-valores" id="toc-moda-de-graphics-e-imputación-valores" class="nav-link" data-scroll-target="#moda-de-graphics-e-imputación-valores">Moda de “graphics” e imputación valores</a></li>
   <li><a href="#imputacion-en-harddisk" id="toc-imputacion-en-harddisk" class="nav-link" data-scroll-target="#imputacion-en-harddisk">Imputacion en harddisk</a></li>
   <li><a href="#verificacion-de-outlayers-en-cpu_speed" id="toc-verificacion-de-outlayers-en-cpu_speed" class="nav-link" data-scroll-target="#verificacion-de-outlayers-en-cpu_speed">Verificacion de outlayers en cpu_speed</a></li>
   <li><a href="#correcion-de-anomalias" id="toc-correcion-de-anomalias" class="nav-link" data-scroll-target="#correcion-de-anomalias">Correcion de anomalias</a></li>
@@ -376,47 +376,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="moda-de-graphics-e-imputación-valores" class="level2">
-<h2 class="anchored" data-anchor-id="moda-de-graphics-e-imputación-valores">Moda de “graphics” e imputación valores</h2>
-<p>Para eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 1360 dedicados.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span> </span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">graphics =</span> <span class="fu">replace_na</span>(graphics, <span class="dv">0</span>))</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="sc">|&gt;</span> <span class="fu">count</span>(graphics)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div data-pagedtable="false">
-  <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["graphics"],"name":[1],"type":["int"],"align":["right"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"0","2":"3086"},{"1":"1","2":"1360"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
-  </script>
-</div>
-</div>
-</div>
-</section>
 <section id="verficacion-de-duplicados" class="level2">
 <h2 class="anchored" data-anchor-id="verficacion-de-duplicados">Verficacion de duplicados</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>filas_antes <span class="ot">&lt;-</span> (<span class="fu">nrow</span>(df_limpio))</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span> </span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>()</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>filas_despues <span class="ot">&lt;-</span> <span class="fu">nrow</span>(df_limpio)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(filas_antes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>filas_antes <span class="ot">&lt;-</span> (<span class="fu">nrow</span>(df_limpio))</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span> </span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>()</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>filas_despues <span class="ot">&lt;-</span> <span class="fu">nrow</span>(df_limpio)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(filas_antes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4446</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">nrow</span>(df_limpio))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">nrow</span>(df_limpio))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2547</code></pre>
+</div>
+</div>
+</section>
+<section id="moda-de-graphics-e-imputación-valores" class="level2">
+<h2 class="anchored" data-anchor-id="moda-de-graphics-e-imputación-valores">Moda de “graphics” e imputación valores</h2>
+<p>Para eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 1360 dedicados.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="ot">&lt;-</span> df_limpio <span class="sc">|&gt;</span> </span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">graphics =</span> <span class="fu">replace_na</span>(graphics, <span class="dv">0</span>))</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>df_limpio <span class="sc">|&gt;</span> <span class="fu">count</span>(graphics)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["graphics"],"name":[1],"type":["int"],"align":["right"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"0","2":"1638"},{"1":"1","2":"909"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>

@@ -49,18 +49,18 @@
     "text": "Limpieza de letras y simbolos\nTodas las variables utilizan unidades y estan en formato txt, lo que se hara es borrar las letras y simbolos, y unificar los tipos de datos con parse_number\n\n\nCode\ndf_limpio &lt;- df_limpio |&gt;\n  mutate(\n    screen_size = parse_number(as.character(screen_size)),\n    \n    harddisk = case_when(\n      str_detect(str_to_upper(as.character(harddisk)), \"TB\") ~ parse_number(as.character(harddisk)) * 1000,\n      str_detect(str_to_upper(as.character(harddisk)), \"MB\") ~ parse_number(as.character(harddisk)) / 1000,\n      TRUE ~ parse_number(as.character(harddisk))\n    ),\n    \n    ram = case_when(\n      str_detect(str_to_upper(as.character(ram)), \"TB\") ~ parse_number(as.character(ram)) * 1000,\n      str_detect(str_to_upper(as.character(ram)), \"MB\") ~ parse_number(as.character(ram)) / 1000,\n      TRUE ~ parse_number(as.character(ram))\n    ),\n    \n    cpu_speed = case_when(\n      str_detect(str_to_upper(as.character(cpu_speed)), \"MHZ\") ~ parse_number(as.character(cpu_speed)) / 1000,\n      TRUE ~ parse_number(as.character(cpu_speed))\n    ),\n    \n    price = parse_number(as.character(price))\n  )\n\nhead(df_limpio)"
   },
   {
-    "objectID": "descarga y limpieza.html#moda-de-graphics-e-imputación-valores",
-    "href": "descarga y limpieza.html#moda-de-graphics-e-imputación-valores",
-    "title": "descarga y limpieza",
-    "section": "Moda de “graphics” e imputación valores",
-    "text": "Moda de “graphics” e imputación valores\nPara eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 1360 dedicados.\n\n\nCode\ndf_limpio &lt;- df_limpio |&gt; \n  mutate(graphics = replace_na(graphics, 0))\ndf_limpio |&gt; count(graphics)"
-  },
-  {
     "objectID": "descarga y limpieza.html#verficacion-de-duplicados",
     "href": "descarga y limpieza.html#verficacion-de-duplicados",
     "title": "descarga y limpieza",
     "section": "Verficacion de duplicados",
     "text": "Verficacion de duplicados\n\n\nCode\nfilas_antes &lt;- (nrow(df_limpio))\n\ndf_limpio &lt;- df_limpio |&gt; \n  distinct()\n\nfilas_despues &lt;- nrow(df_limpio)\nprint(filas_antes)\n\n\n[1] 4446\n\n\nCode\nprint(nrow(df_limpio))\n\n\n[1] 2547"
+  },
+  {
+    "objectID": "descarga y limpieza.html#moda-de-graphics-e-imputación-valores",
+    "href": "descarga y limpieza.html#moda-de-graphics-e-imputación-valores",
+    "title": "descarga y limpieza",
+    "section": "Moda de “graphics” e imputación valores",
+    "text": "Moda de “graphics” e imputación valores\nPara eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 1360 dedicados.\n\n\nCode\ndf_limpio &lt;- df_limpio |&gt; \n  mutate(graphics = replace_na(graphics, 0))\ndf_limpio |&gt; count(graphics)"
   },
   {
     "objectID": "descarga y limpieza.html#imputacion-en-harddisk",
