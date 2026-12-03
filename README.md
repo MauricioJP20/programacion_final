@@ -11,6 +11,6 @@ Objetivos:
   - Generar informe EDA (hecho 2/12/26 18:21)
       - observaciones: se crearon los gráficos y conclusiones de los mismos
   - Incorporar aprendizajes de taller de Betsy (hecho 2/12/26 22:04)
-  - Publicar en github pages (hecho 2/12/36 22:04)
+  - Publicar en github pages (hecho 2/12/26 22:04)
 
 Dataset: amazon_laptop_prices
