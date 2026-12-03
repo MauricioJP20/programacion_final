@@ -43,7 +43,7 @@ list(
 list(
   icon = "currency-dollar",
   color = "success",
-  value = round(median(dataset$price), 2)
+  value = median(dataset$price)
 )
 ```
 
@@ -198,7 +198,7 @@ tabla_frecuencias <- dataset |>
   summarise(Frecuencia_Absoluta = n()) |>
   mutate(
     Frecuencia_Relativa = Frecuencia_Absoluta / sum(Frecuencia_Absoluta),
-    Frecuencia_Porcentual = Frecuencia_Relativa * 100,
+    Acumulacion_Porcentual = cumsum(Frecuencia_Relativa) * 100,
     Frecuencia_Acumulada = cumsum(Frecuencia_Absoluta)
   )
 
@@ -321,7 +321,7 @@ plot_ly(
   colors = c("Integrada (0)" = "#F8766D", "Dedicada (1)" = "#00BFC4"),
   type = "scatter",
   mode = "markers",
-  marker = list(opacity = 0.65, size = 7),
+  marker = list(opacity = 0.65, size = 5),
   text = ~paste0(
     "Precio: USD ", price,
     "<br>CPU: ", cpu_speed, " GHz",
