@@ -1,9 +1,9 @@
 # programacion_final
-Mauricio Jurado - Programación orientada a análisis de datos - Ana Laura Diedrich
+Mauricio Jurado - Programación orientada a análisis de datos - Ana Laura Diedrichs
 
 Analisis y creacion de dashboard en base a dataset amazon laptop prices
 
-sitio web de github pages: (https://mauriciojp20.github.io/programacion_final/dashboard.html)
+sitio web de github pages: https://mauriciojp20.github.io/programacion_final/dashboard.html
 
 estructura del repo:
 
@@ -17,21 +17,26 @@ estructura del repo:
 dependencias de R: 
 
 ```r
+
 install.packages(c("tidyverse", "plotly", "DT", "GGally", "crosstalk", "knitr"))
+
 ```
 
 Reproducir (copiar y pegar):
 
-git clone [https://github.com/MauricioJP20/programacion_final.git](https://github.com/MauricioJP20/programacion_final.git)
+```bash
+
+git clone https://github.com/MauricioJP20/programacion_final.git
 cd programacion_final
 chmod +x ejecutar_pipeline.sh
 ./ejecutar_pipeline.sh
 
+```
 
 Objetivos: 
   - Crear notebook quarto con código R y tidyverse para limpieza (hecho 2/12/26 04:53)
   - Justificar decisiones de limpieza en celdas de texto (hecho 2/12/26 04:53)
-      - observaciones: Se limpiaron todos los NA con promedios o moda segun corresponda, y se borraron mas de 1000 filas duplicadas
+      - observaciones: Se limpiaron todos los NA con mediana o moda segun corresponda, y se borraron mas de 1000 filas duplicadas
   - Crear dashboard que contenga estadistica descriptiva y explicación por variable (hecho 2/12/26 22:05)
   - Generar informe EDA (hecho 2/12/26 18:21)
       - observaciones: se crearon los gráficos y conclusiones de los mismos
