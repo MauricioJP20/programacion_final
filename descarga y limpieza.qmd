@@ -96,7 +96,6 @@ Todas las variables utilizan unidades y estan en formato txt, lo que se hara es 
 ```{r}
 #| label: limpieza-simbolos-unidades
 
-# Limpiamos símbolos/letras y estandarizamos unidades a tipo numérico (<dbl>)
 df_limpio <- df_limpio |>
   mutate(
     screen_size = parse_number(as.character(screen_size)),
@@ -129,7 +128,7 @@ head(df_limpio)
 
 ## Moda de "graphics" e imputación valores
 
-Para eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 850 dedicados.
+Para eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 1360 dedicados.
 
 
 ```{r}
@@ -166,14 +165,12 @@ Se calcula el promedio y se reemplazan los valores NA por el resultado
 
 ```{r}
 #| label: imputacion-harddisk
-# Promedio de harddisk sin valores faltantes
+
 promedio_harddisk <- round(mean(df_limpio$harddisk, na.rm = TRUE))
 
-# Reemplazo por el promedio calculado
 df_limpio <- df_limpio |>
   mutate(harddisk = replace_na(harddisk, promedio_harddisk))
 
-# 3. Verifición
 head(df_limpio)
 ```
 
@@ -182,7 +179,6 @@ head(df_limpio)
 Se detectaron valores atipicos al intentar imputar, asique se realizara una verificacion y una posterior correcion
 
 ```{r}
-# 1. Ver mínimo, mediana, media y máximo
 summary(df_limpio$cpu_speed)
 ```
 
@@ -206,7 +202,6 @@ se calcula el promedio y se reemplzarán valores NA con el resultado
 #| label: imputacion de cpu
 promedio_cpu <- round(mean(df_limpio$cpu_speed, na.rm = TRUE), 2)
 
-# Reemplazar los valores NA
 df_limpio <- df_limpio |>
   mutate(cpu_speed = replace_na(cpu_speed, promedio_cpu))
 
@@ -221,7 +216,6 @@ se calcula el promedio y se reemplazan los valores NA
 #| label: imputacion de screen_size
 promedio_screen <- round(mean(df_limpio$screen_size, na.rm = TRUE), 2)
 
-# Reemplazar los valores NA
 df_limpio <- df_limpio |>
   mutate(screen_size = replace_na(screen_size, promedio_screen))
 
@@ -235,7 +229,6 @@ sum(is.na(df_limpio$screen_size))
 
 promedio_ram <- round(mean(df_limpio$ram, na.rm = TRUE), 2)
 
-# Reemplazar los valores NA
 df_limpio <- df_limpio |>
   mutate(ram = replace_na(ram, promedio_ram))
 
@@ -250,7 +243,6 @@ se reemplazaran los valores NA por el promedio
 #| label: imputacion de rating
 promedio_rating <- round(mean(df_limpio$rating, na.rm = TRUE), 2)
 
-# Reemplazar los valores NA
 df_limpio <- df_limpio |>
   mutate(rating = replace_na(rating, promedio_rating))
 
@@ -259,15 +251,17 @@ head(df_limpio)
 
 ## Imputacion de price
 
-se reemplazan los NA por el promedio de price
+se reemplazan los NA por el promedio de price y se estandarizan los decimales a 2
 
 ```{r}
 #| label: imputacion de price
 promedio_price <- round(mean(df_limpio$price, na.rm = TRUE), 2)
 
-# Reemplazar los valores NA
 df_limpio <- df_limpio |>
-  mutate(price = replace_na(price, promedio_price))
+  mutate(
+    price = replace_na(price, promedio_price),
+    price = round(price, 2)
+    )
 
 head(df_limpio)
 ```
@@ -279,20 +273,13 @@ print("cantidad de valores NA:")
 sum(is.na(df_limpio))
 ```
 
-## Verificacion de duplicados y guardado de datos procesados
+## Guardado de datos procesados
 
-Se examinará y eliminarán las filas exactamente duplicadas con distint(), luego se creará el archivo "datos procesados" y se guardará df_limpio
+Se creará el archivo "datos procesados" y se guardará df_limpio
 
 ```{r}
-#| label: duplicados-y-exportacion
-filas_antes <- nrow(df_limpio)
-filas_antes
+#| label: exportacion
 
-df_limpio <- df_limpio |>
-  distinct()
-
-filas_despues <- nrow(df_limpio)
-filas_despues
 
 dir.create("datos procesados", showWarnings = FALSE)
 write_csv(df_limpio, "datos procesados/laptops_limpio.csv")
