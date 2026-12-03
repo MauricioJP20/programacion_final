@@ -1,0 +1,219 @@
+[
+  {
+    "objectID": "descarga y limpieza.html",
+    "href": "descarga y limpieza.html",
+    "title": "descarga y limpieza",
+    "section": "",
+    "text": "este bloque descarga el .zip del repo MATE, pero antes crea los directorios de destino\n\ndir.create(\"datos crudos\", recursive = TRUE, showWarnings = FALSE)\ndownload.file(\"https://github.com/MauricioJP20/MAte/raw/main/archive.zip\", destfile = \"datos crudos/archive.zip\", mode = \"wb\")"
+  },
+  {
+    "objectID": "descarga y limpieza.html#descarga",
+    "href": "descarga y limpieza.html#descarga",
+    "title": "descarga y limpieza",
+    "section": "",
+    "text": "este bloque descarga el .zip del repo MATE, pero antes crea los directorios de destino\n\ndir.create(\"datos crudos\", recursive = TRUE, showWarnings = FALSE)\ndownload.file(\"https://github.com/MauricioJP20/MAte/raw/main/archive.zip\", destfile = \"datos crudos/archive.zip\", mode = \"wb\")"
+  },
+  {
+    "objectID": "descarga y limpieza.html#descomprimir-el-.zip",
+    "href": "descarga y limpieza.html#descomprimir-el-.zip",
+    "title": "descarga y limpieza",
+    "section": "Descomprimir el .zip",
+    "text": "Descomprimir el .zip\nse utiliza unzip y se guarda el archivo con exdir en la carpeta datos crudos\n\narchivos &lt;- unzip(\"datos crudos/archive.zip\", exdir = \"datos crudos\")\narchivos\n\n[1] \"datos crudos/amazon_laptop_prices_v01.csv\""
+  },
+  {
+    "objectID": "descarga y limpieza.html#carga-y-exploración",
+    "href": "descarga y limpieza.html#carga-y-exploración",
+    "title": "descarga y limpieza",
+    "section": "Carga y exploración",
+    "text": "Carga y exploración\nse carga el archivo con read_csv() de tydiverse, se se ven los tipos de datos y valores faltantes\n\nlibrary(tidyverse)\n\ndf_raw &lt;- read_csv(\"datos crudos/amazon_laptop_prices_v01.csv\")\n\nhead(df_raw)\n\n# A tibble: 6 × 14\n  brand model      screen_size color harddisk cpu   ram   OS    special_features\n  &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt;       &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;           \n1 ROKC  &lt;NA&gt;       14 Inches   Blue  1000 GB  Inte… 8 GB  Wind… &lt;NA&gt;            \n2 HP    &lt;NA&gt;       15.6 Inches Silv… 1000 GB  Inte… 64 GB Wind… Backlit Keyboard\n3 MSI   Vector GP… 15.66 Inch… Core… &lt;NA&gt;     Inte… 32 GB Wind… &lt;NA&gt;            \n4 Apple MacBook A… 13.3 Inches Silv… 256 GB   Unkn… 8 GB  Mac … Backlit Keyboard\n5 Apple MacBook A… 15.3 Inches Midn… 256 GB   Unkn… 8 GB  Mac … &lt;NA&gt;            \n6 Acer  A315-24P-… 15.6 Inches Silv… 128 GB   Ryze… 8 GB  Wind… Backlit Keyboard\n# ℹ 5 more variables: graphics &lt;chr&gt;, graphics_coprocessor &lt;chr&gt;,\n#   cpu_speed &lt;chr&gt;, rating &lt;dbl&gt;, price &lt;chr&gt;"
+  },
+  {
+    "objectID": "descarga y limpieza.html#selección-de-columnas",
+    "href": "descarga y limpieza.html#selección-de-columnas",
+    "title": "descarga y limpieza",
+    "section": "Selección de columnas",
+    "text": "Selección de columnas\nPara el análisis se eligen 7 variables de interés (screen size, harddisk, ram, graphics, cpu speed, rating y price), esto mediante select().\n\ndf_sel &lt;- df_raw |&gt;\n  select(\n    `screen_size`,\n    harddisk,\n    ram,\n    graphics,\n    `cpu_speed`,\n    rating,\n    price\n  )\n\nhead(df_sel)\n\n# A tibble: 6 × 7\n  screen_size  harddisk ram   graphics   cpu_speed rating price    \n  &lt;chr&gt;        &lt;chr&gt;    &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt;      &lt;dbl&gt; &lt;chr&gt;    \n1 14 Inches    1000 GB  8 GB  Integrated 1.2 GHz     NA   $589.99  \n2 15.6 Inches  1000 GB  64 GB Integrated &lt;NA&gt;         4.5 $999.99  \n3 15.66 Inches &lt;NA&gt;     32 GB Dedicated  1.8 GHz      5   $1,599.00\n4 13.3 Inches  256 GB   8 GB  Integrated &lt;NA&gt;         4.8 $689.99  \n5 15.3 Inches  256 GB   8 GB  Integrated &lt;NA&gt;         4.8 $1,144.48\n6 15.6 Inches  128 GB   8 GB  Integrated &lt;NA&gt;         4.5 $299.99"
+  },
+  {
+    "objectID": "descarga y limpieza.html#binarización-de-la-variable-graphics",
+    "href": "descarga y limpieza.html#binarización-de-la-variable-graphics",
+    "title": "descarga y limpieza",
+    "section": "Binarización de la variable “graphics”",
+    "text": "Binarización de la variable “graphics”\nSe transforma la variable “graphics” a binario para facilitar su uso en el análisis estadístico.\n0: Integrated 1: Dedicated\ncase_when(), str_to_lower() y str_squish() para evitar errores por mayúsculas o espacios, ademas de preservar los valores NA.\n\ndf_sel |&gt; count(graphics)\n\n# A tibble: 110 × 2\n   graphics                    n\n   &lt;chr&gt;                   &lt;int&gt;\n 1 AMD Integrated Graphics     4\n 2 AMD RADEON RX 540           4\n 3 AMD Radeon                  2\n 4 AMD Radeon Graphics         2\n 5 AMD Radeon RX 7600          1\n 6 Adreno 618                  1\n 7 Dedicated                 850\n 8 GT2 Graphics                1\n 9 GeForce GTX 1650            1\n10 GeForce GTX 1650 Ti         1\n# ℹ 100 more rows\n\ndf_limpio &lt;- df_sel |&gt;\n  mutate(\n    graphics = case_when(\n      str_to_lower(str_squish(graphics)) == \"integrated\" ~ 0L,\n      str_to_lower(str_squish(graphics)) == \"dedicated\" ~ 1L,\n      TRUE ~ NA_integer_\n    )\n  )\n\ndf_limpio |&gt; count(graphics)\n\n# A tibble: 3 × 2\n  graphics     n\n     &lt;int&gt; &lt;int&gt;\n1        0  3021\n2        1   850\n3       NA   575\n\nhead(df_limpio)\n\n# A tibble: 6 × 7\n  screen_size  harddisk ram   graphics cpu_speed rating price    \n  &lt;chr&gt;        &lt;chr&gt;    &lt;chr&gt;    &lt;int&gt; &lt;chr&gt;      &lt;dbl&gt; &lt;chr&gt;    \n1 14 Inches    1000 GB  8 GB         0 1.2 GHz     NA   $589.99  \n2 15.6 Inches  1000 GB  64 GB        0 &lt;NA&gt;         4.5 $999.99  \n3 15.66 Inches &lt;NA&gt;     32 GB        1 1.8 GHz      5   $1,599.00\n4 13.3 Inches  256 GB   8 GB         0 &lt;NA&gt;         4.8 $689.99  \n5 15.3 Inches  256 GB   8 GB         0 &lt;NA&gt;         4.8 $1,144.48\n6 15.6 Inches  128 GB   8 GB         0 &lt;NA&gt;         4.5 $299.99"
+  },
+  {
+    "objectID": "descarga y limpieza.html#promedio-de-graphics-e-imputación-valores",
+    "href": "descarga y limpieza.html#promedio-de-graphics-e-imputación-valores",
+    "title": "descarga y limpieza",
+    "section": "Promedio de “graphics” e imputación valores",
+    "text": "Promedio de “graphics” e imputación valores\nPara eliminar los valores faltantes, se imputa por la moda, es decir graficos intregados ya que representan la mayoria de los casos con 3021 frente a los 850 dedicados.\n\ndf_limpio &lt;- df_limpio |&gt; \n  mutate(graphics = replace_na(graphics, 0))\ndf_limpio |&gt; count(graphics)\n\n# A tibble: 2 × 2\n  graphics     n\n     &lt;int&gt; &lt;int&gt;\n1        0  3596\n2        1   850"
+  },
+  {
+    "objectID": "descarga y limpieza.html#limpieza-de-letras-y-simbolos",
+    "href": "descarga y limpieza.html#limpieza-de-letras-y-simbolos",
+    "title": "descarga y limpieza",
+    "section": "Limpieza de letras y simbolos",
+    "text": "Limpieza de letras y simbolos\nTodas las variables utilizan unidades y estan en formato txt, lo que se hara es borrar las letras y simbolos, y unificar los tipos de datos con parse_number\n\n# Limpiamos símbolos/letras y estandarizamos unidades a tipo numérico (&lt;dbl&gt;)\ndf_limpio &lt;- df_limpio |&gt;\n  mutate(\n    screen_size = parse_number(as.character(screen_size)),\n    \n    harddisk = case_when(\n      str_detect(str_to_upper(as.character(harddisk)), \"TB\") ~ parse_number(as.character(harddisk)) * 1000,\n      str_detect(str_to_upper(as.character(harddisk)), \"MB\") ~ parse_number(as.character(harddisk)) / 1000,\n      TRUE ~ parse_number(as.character(harddisk))\n    ),\n    \n    ram = case_when(\n      str_detect(str_to_upper(as.character(ram)), \"TB\") ~ parse_number(as.character(ram)) * 1000,\n      str_detect(str_to_upper(as.character(ram)), \"MB\") ~ parse_number(as.character(ram)) / 1000,\n      TRUE ~ parse_number(as.character(ram))\n    ),\n    \n    cpu_speed = case_when(\n      str_detect(str_to_upper(as.character(cpu_speed)), \"MHZ\") ~ parse_number(as.character(cpu_speed)) / 1000,\n      TRUE ~ parse_number(as.character(cpu_speed))\n    ),\n    \n    price = parse_number(as.character(price))\n  )\n\nhead(df_limpio)\n\n# A tibble: 6 × 7\n  screen_size harddisk   ram graphics cpu_speed rating price\n        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;\n1        14       1000     8        0       1.2   NA    590.\n2        15.6     1000    64        0      NA      4.5 1000.\n3        15.7       NA    32        1       1.8    5   1599 \n4        13.3      256     8        0      NA      4.8  690.\n5        15.3      256     8        0      NA      4.8 1144.\n6        15.6      128     8        0      NA      4.5  300."
+  },
+  {
+    "objectID": "descarga y limpieza.html#imputacion-en-harddisk",
+    "href": "descarga y limpieza.html#imputacion-en-harddisk",
+    "title": "descarga y limpieza",
+    "section": "Imputacion en harddisk",
+    "text": "Imputacion en harddisk\nSe calcula el promedio y se reemplazan los valores NA por el resultado\n\n# Promedio de harddisk sin valores faltantes\npromedio_harddisk &lt;- round(mean(df_limpio$harddisk, na.rm = TRUE))\n\n# Reemplazo por el promedio calculado\ndf_limpio &lt;- df_limpio |&gt;\n  mutate(harddisk = replace_na(harddisk, promedio_harddisk))\n\n# 3. Verifición\nhead(df_limpio)\n\n# A tibble: 6 × 7\n  screen_size harddisk   ram graphics cpu_speed rating price\n        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;\n1        14       1000     8        0       1.2   NA    590.\n2        15.6     1000    64        0      NA      4.5 1000.\n3        15.7      897    32        1       1.8    5   1599 \n4        13.3      256     8        0      NA      4.8  690.\n5        15.3      256     8        0      NA      4.8 1144.\n6        15.6      128     8        0      NA      4.5  300."
+  },
+  {
+    "objectID": "descarga y limpieza.html#verificacion-de-outlayers-en-cpu_speed",
+    "href": "descarga y limpieza.html#verificacion-de-outlayers-en-cpu_speed",
+    "title": "descarga y limpieza",
+    "section": "Verificacion de outlayers en cpu_speed",
+    "text": "Verificacion de outlayers en cpu_speed\nSe detectaron valores atipicos al intentar imputar, asique se realizara una verificacion y una posterior correcion\n\n# 1. Ver mínimo, mediana, media y máximo\nsummary(df_limpio$cpu_speed)\n\n    Min.  1st Qu.   Median     Mean  3rd Qu.     Max.     NA's \n   0.900    1.100    1.200    9.755    1.800 9120.000     2926"
+  },
+  {
+    "objectID": "descarga y limpieza.html#correcion-de-anomalias",
+    "href": "descarga y limpieza.html#correcion-de-anomalias",
+    "title": "descarga y limpieza",
+    "section": "Correcion de anomalias",
+    "text": "Correcion de anomalias\nSe detectan valores imposibles de cpu_speed (9120 ghz), se los convertirá en NA a valores mayores a 6 ghz, que es el rango comercial habitual\n\ndf_limpio &lt;- df_limpio |&gt;\n  mutate(cpu_speed = if_else(cpu_speed &gt; 6, NA_real_, cpu_speed))\nsummary(df_limpio$cpu_speed)\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's \n  0.900   1.100   1.200   1.652   1.800   5.600    2928"
+  },
+  {
+    "objectID": "descarga y limpieza.html#imputacion-de-cpu_speed",
+    "href": "descarga y limpieza.html#imputacion-de-cpu_speed",
+    "title": "descarga y limpieza",
+    "section": "Imputacion de cpu_speed",
+    "text": "Imputacion de cpu_speed\nse calcula el promedio y se reemplzarán valores NA con el resultado\n\npromedio_cpu &lt;- round(mean(df_limpio$cpu_speed, na.rm = TRUE), 2)\n\n# Reemplazar los valores NA\ndf_limpio &lt;- df_limpio |&gt;\n  mutate(cpu_speed = replace_na(cpu_speed, promedio_cpu))\n\nhead(df_limpio)\n\n# A tibble: 6 × 7\n  screen_size harddisk   ram graphics cpu_speed rating price\n        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;\n1        14       1000     8        0      1.2    NA    590.\n2        15.6     1000    64        0      1.65    4.5 1000.\n3        15.7      897    32        1      1.8     5   1599 \n4        13.3      256     8        0      1.65    4.8  690.\n5        15.3      256     8        0      1.65    4.8 1144.\n6        15.6      128     8        0      1.65    4.5  300."
+  },
+  {
+    "objectID": "descarga y limpieza.html#imputacion-de-screen_size",
+    "href": "descarga y limpieza.html#imputacion-de-screen_size",
+    "title": "descarga y limpieza",
+    "section": "Imputacion de screen_size",
+    "text": "Imputacion de screen_size\nse calcula el promedio y se reemplazan los valores NA\n\npromedio_screen &lt;- round(mean(df_limpio$screen_size, na.rm = TRUE), 2)\n\n# Reemplazar los valores NA\ndf_limpio &lt;- df_limpio |&gt;\n  mutate(screen_size = replace_na(screen_size, promedio_screen))\n\nsum(is.na(df_limpio$screen_size))\n\n[1] 0"
+  },
+  {
+    "objectID": "descarga y limpieza.html#imputacion-de-ram",
+    "href": "descarga y limpieza.html#imputacion-de-ram",
+    "title": "descarga y limpieza",
+    "section": "imputacion de ram",
+    "text": "imputacion de ram\n\npromedio_ram &lt;- round(mean(df_limpio$ram, na.rm = TRUE), 2)\n\n# Reemplazar los valores NA\ndf_limpio &lt;- df_limpio |&gt;\n  mutate(ram = replace_na(ram, promedio_ram))\n\nhead(df_limpio)\n\n# A tibble: 6 × 7\n  screen_size harddisk   ram graphics cpu_speed rating price\n        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;\n1        14       1000     8        0      1.2    NA    590.\n2        15.6     1000    64        0      1.65    4.5 1000.\n3        15.7      897    32        1      1.8     5   1599 \n4        13.3      256     8        0      1.65    4.8  690.\n5        15.3      256     8        0      1.65    4.8 1144.\n6        15.6      128     8        0      1.65    4.5  300."
+  },
+  {
+    "objectID": "descarga y limpieza.html#imputacion-de-rating",
+    "href": "descarga y limpieza.html#imputacion-de-rating",
+    "title": "descarga y limpieza",
+    "section": "Imputacion de rating",
+    "text": "Imputacion de rating\nse reemplazaran los valores NA por el promedio\n\npromedio_rating &lt;- round(mean(df_limpio$rating, na.rm = TRUE), 2)\n\n# Reemplazar los valores NA\ndf_limpio &lt;- df_limpio |&gt;\n  mutate(rating = replace_na(rating, promedio_rating))\n\nhead(df_limpio)\n\n# A tibble: 6 × 7\n  screen_size harddisk   ram graphics cpu_speed rating price\n        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;\n1        14       1000     8        0      1.2    4.09  590.\n2        15.6     1000    64        0      1.65   4.5  1000.\n3        15.7      897    32        1      1.8    5    1599 \n4        13.3      256     8        0      1.65   4.8   690.\n5        15.3      256     8        0      1.65   4.8  1144.\n6        15.6      128     8        0      1.65   4.5   300."
+  },
+  {
+    "objectID": "descarga y limpieza.html#imputacion-de-price",
+    "href": "descarga y limpieza.html#imputacion-de-price",
+    "title": "descarga y limpieza",
+    "section": "Imputacion de price",
+    "text": "Imputacion de price\nse reemplazan los NA por el promedio de price\n\npromedio_price &lt;- round(mean(df_limpio$price, na.rm = TRUE), 2)\n\n# Reemplazar los valores NA\ndf_limpio &lt;- df_limpio |&gt;\n  mutate(price = replace_na(price, promedio_price))\n\nhead(df_limpio)\n\n# A tibble: 6 × 7\n  screen_size harddisk   ram graphics cpu_speed rating price\n        &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;\n1        14       1000     8        0      1.2    4.09  590.\n2        15.6     1000    64        0      1.65   4.5  1000.\n3        15.7      897    32        1      1.8    5    1599 \n4        13.3      256     8        0      1.65   4.8   690.\n5        15.3      256     8        0      1.65   4.8  1144.\n6        15.6      128     8        0      1.65   4.5   300."
+  },
+  {
+    "objectID": "descarga y limpieza.html#verificacion-de-valores-faltantes",
+    "href": "descarga y limpieza.html#verificacion-de-valores-faltantes",
+    "title": "descarga y limpieza",
+    "section": "verificacion de valores faltantes",
+    "text": "verificacion de valores faltantes\n\nprint(\"cantidad de valores NA:\")\n\n[1] \"cantidad de valores NA:\"\n\nsum(is.na(df_limpio))\n\n[1] 0"
+  },
+  {
+    "objectID": "descarga y limpieza.html#verificacion-de-duplicados-y-guardado-de-datos-procesados",
+    "href": "descarga y limpieza.html#verificacion-de-duplicados-y-guardado-de-datos-procesados",
+    "title": "descarga y limpieza",
+    "section": "Verificacion de duplicados y guardado de datos procesados",
+    "text": "Verificacion de duplicados y guardado de datos procesados\nSe examinará y eliminarán las filas exactamente duplicadas con distint(), luego se creará el archivo “datos procesados” y se guardará df_limpio\n\nfilas_antes &lt;- nrow(df_limpio)\nfilas_antes\n\n[1] 4446\n\ndf_limpio &lt;- df_limpio |&gt;\n  distinct()\n\nfilas_despues &lt;- nrow(df_limpio)\nfilas_despues\n\n[1] 2547\n\ndir.create(\"datos procesados\", showWarnings = FALSE)\nwrite_csv(df_limpio, \"datos procesados/laptops_limpio.csv\")"
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html",
+    "href": "Analisis_Exploratorio_de_Datos.html",
+    "title": "EDA",
+    "section": "",
+    "text": "Direccion: datos procesados/laptops_limpio.csv\n\n\nCode\nlibrary(tidyverse)\nlibrary(knitr)\n\ndf &lt;- read.csv(\"datos procesados/laptops_limpio.csv\")\n\ntema_eda &lt;- theme_minimal(base_size = 12) +\n  theme(\n    plot.background = element_rect(fill = \"#222222\", color = NA),\n    panel.background = element_rect(fill = \"#222222\", color = NA),\n    panel.grid.major = element_line(color = \"#3a3a3a\"),\n    panel.grid.minor = element_blank(),\n    text = element_text(color = \"#eaeaea\"),\n    axis.text = element_text(color = \"#cccccc\"),\n    strip.text = element_text(color = \"#ffffff\", face = \"bold\"),\n    plot.title = element_text(face = \"bold\", size = 13)\n  )\n\nhead(df)"
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#importacion-y-descripcion-de-dataset-limpio",
+    "href": "Analisis_Exploratorio_de_Datos.html#importacion-y-descripcion-de-dataset-limpio",
+    "title": "EDA",
+    "section": "",
+    "text": "Direccion: datos procesados/laptops_limpio.csv\n\n\nCode\nlibrary(tidyverse)\nlibrary(knitr)\n\ndf &lt;- read.csv(\"datos procesados/laptops_limpio.csv\")\n\ntema_eda &lt;- theme_minimal(base_size = 12) +\n  theme(\n    plot.background = element_rect(fill = \"#222222\", color = NA),\n    panel.background = element_rect(fill = \"#222222\", color = NA),\n    panel.grid.major = element_line(color = \"#3a3a3a\"),\n    panel.grid.minor = element_blank(),\n    text = element_text(color = \"#eaeaea\"),\n    axis.text = element_text(color = \"#cccccc\"),\n    strip.text = element_text(color = \"#ffffff\", face = \"bold\"),\n    plot.title = element_text(face = \"bold\", size = 13)\n  )\n\nhead(df)"
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#identificación-de-variables-estadísticas",
+    "href": "Analisis_Exploratorio_de_Datos.html#identificación-de-variables-estadísticas",
+    "title": "EDA",
+    "section": "Identificación de variables estadísticas",
+    "text": "Identificación de variables estadísticas\n\nVariables cuantitativas: screen_size, harddisk, ram, cpu_speed, rating y price\nVariables cualitativas: graphics"
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#medidas-de-posición-por-variable",
+    "href": "Analisis_Exploratorio_de_Datos.html#medidas-de-posición-por-variable",
+    "title": "EDA",
+    "section": "Medidas de posición por variable",
+    "text": "Medidas de posición por variable\nCalculo de medidas de tendencia central (media, mediana y moda) y de posición no central (cuartiles, deciles, percentiles)\n\n\nCode\ncalc_moda &lt;- function(x) {\n  ux &lt;- unique(x)\n  ux[which.max(tabulate(match(x, ux)))]\n}\n\ndf_cuanti &lt;- df |&gt; select(-graphics)\n\nmedida_central &lt;- sapply(df_cuanti , function(x) {\n  c(\n    Media = mean(x),\n    Mediana = median(x),\n    Moda = calc_moda(x)\n  )\n})\n\nkable(t(medida_central), digits = 2, caption = \"tendencia central: Meida, Mediana y Moda\")\n\n\n\ntendencia central: Meida, Mediana y Moda\n\n\n\nMedia\nMediana\nModa\n\n\n\n\nscreen_size\n14.98\n15.60\n15.60\n\n\nharddisk\n875.88\n512.00\n512.00\n\n\nram\n21.73\n16.00\n16.00\n\n\ncpu_speed\n1.78\n1.65\n1.65\n\n\nrating\n4.09\n4.09\n4.09\n\n\nprice\n1382.95\n1193.72\n1999.00"
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#cuartiles-25-50-y-75",
+    "href": "Analisis_Exploratorio_de_Datos.html#cuartiles-25-50-y-75",
+    "title": "EDA",
+    "section": "Cuartiles (25%, 50% y 75%)",
+    "text": "Cuartiles (25%, 50% y 75%)\n\n\nCode\ncuartiles &lt;- sapply(df_cuanti, function(x) quantile(x, probs = c(0.25, 0.50, 0.75)))\nkable(t(cuartiles), digits = 2, caption = \"cuartiles\")\n\n\n\ncuartiles\n\n\n\n25%\n50%\n75%\n\n\n\n\nscreen_size\n14.00\n15.60\n15.60\n\n\nharddisk\n256.00\n512.00\n1000.00\n\n\nram\n8.00\n16.00\n32.00\n\n\ncpu_speed\n1.65\n1.65\n1.65\n\n\nrating\n4.09\n4.09\n4.10\n\n\nprice\n730.99\n1193.72\n1819.49"
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#deciles-de-10-a-90",
+    "href": "Analisis_Exploratorio_de_Datos.html#deciles-de-10-a-90",
+    "title": "EDA",
+    "section": "Deciles (de 10% a 90%)",
+    "text": "Deciles (de 10% a 90%)\n\n\nCode\ndeciles &lt;- sapply(df_cuanti, function(x) quantile(x, probs = seq(0.1, 0.9, by = 0.1)))\nkable(t(deciles), digits = 2, caption = \"deciles\")\n\n\n\ndeciles\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n10%\n20%\n30%\n40%\n50%\n60%\n70%\n80%\n90%\n\n\n\n\nscreen_size\n13.30\n14.00\n14.00\n14.50\n15.60\n15.60\n15.60\n15.60\n17.00\n\n\nharddisk\n256.00\n256.00\n512.00\n512.00\n512.00\n897.00\n1000.00\n1000.00\n2000.00\n\n\nram\n8.00\n8.00\n16.00\n16.00\n16.00\n16.00\n32.00\n32.00\n40.00\n\n\ncpu_speed\n1.65\n1.65\n1.65\n1.65\n1.65\n1.65\n1.65\n1.65\n1.80\n\n\nrating\n3.80\n4.09\n4.09\n4.09\n4.09\n4.09\n4.09\n4.20\n4.60\n\n\nprice\n378.60\n649.59\n808.91\n988.99\n1193.72\n1435.21\n1699.00\n2007.59\n2618.41"
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#percentiles-1-5-95-99",
+    "href": "Analisis_Exploratorio_de_Datos.html#percentiles-1-5-95-99",
+    "title": "EDA",
+    "section": "Percentiles (1%, 5%, 95%, 99%)",
+    "text": "Percentiles (1%, 5%, 95%, 99%)\n\n\nCode\npercentiles &lt;- sapply(df_cuanti, function(x) quantile(x, probs = c(0.001, 0.05, 0.95, 0.99)))\nkable(t(percentiles), digits = 2, caption = \"percentiles destacados\")\n\n\n\npercentiles destacados\n\n\n\n0.1%\n5%\n95%\n99%\n\n\n\n\nscreen_size\n10.10\n13.00\n17.30\n18.00\n\n\nharddisk\n0.34\n128.00\n2000.00\n4000.00\n\n\nram\n1.00\n4.00\n64.00\n64.00\n\n\ncpu_speed\n1.00\n1.65\n2.70\n4.70\n\n\nrating\n1.00\n3.40\n5.00\n5.00\n\n\nprice\n80.21\n249.15\n3098.99\n4043.23"
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#gráficos-histogramas-boxplots-y-barras",
+    "href": "Analisis_Exploratorio_de_Datos.html#gráficos-histogramas-boxplots-y-barras",
+    "title": "EDA",
+    "section": "Gráficos (histogramas, boxplots y barras)",
+    "text": "Gráficos (histogramas, boxplots y barras)\n\n\nCode\ndf_long &lt;- df_cuanti |&gt; pivot_longer(cols = everything(), names_to = \"variable\", values_to = \"valor\")\n\n\n\nggplot(df_long, aes(x = valor)) + \n  geom_histogram(bins = 15, fill = \"#375a7f\", color = \"#222222\") + \n  facet_wrap(~variable, scales = \"free\") +\n  labs(title = \"Histogramas de variables cuantitativas\", x = \"Valor\", y = \"Frecuencia\") +\n  tema_eda\n\n\n\n\n\n\n\n\n\n\nConlcusiones\n\nComponentes y precio: Las variables price, harddisk y ram presentan un marcado sesgo hacia la izquierda. La mayor parte de la oferta se concentra en configuraciones estándar (8 a 16 GB de RAM, 256 a 512 GB de almacenamiento y precios menores a USD 1.820), mientras que hacia la derecha se encuentran equipos de alto rendimiento.\nConcentración por estándares: El tamaño de pantalla no sigue una distribución uniforme, sino que se agrupa en torno a los formatos estándar, con picos en 14” y 15,6”.\nEfecto de la imputación (cpu_speed y rating): Ambas variables tienen un pico en los valores imputados (1,65 GHz y 4,09 estrellas)."
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#diagramas-de-caja",
+    "href": "Analisis_Exploratorio_de_Datos.html#diagramas-de-caja",
+    "title": "EDA",
+    "section": "Diagramas de caja",
+    "text": "Diagramas de caja\n\n\nCode\nggplot(df_long, aes(y = valor)) + \n  geom_boxplot(fill = \"#00bc8c\", color = \"#eaeaea\", outlier.color = \"#f39c12\", outlier.alpha = 0.6) + \n  facet_wrap(~variable, scales = \"free\") + \n  labs(title = \"Boxplots de var´s cuantitativas\", y = \"valor\") +\n  tema_eda + \n  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())\n\n\n\n\n\n\n\n\n\n###Conclusiones\n\nMemoria y almacenamiento: En ram, el 50 % central de los equipos se ubica entre 8 GB y 32 GB, con bigotes que alcanzan los 64 GB y valores atípicos extremos en 96 y 128 GB. En harddisk, la caja abarca de 256 GB a 1.000 GB (mediana en 512 GB), destacando valores atípicos de hasta 8.000 GB.\nScreen_size: La línea blanca de la mediana coincide exactamente con el borde superior (15,6”), mostrando que Q2 y Q3 valen lo mismo; por debajo aparecen valores de entre 10–11,6 y por encima 22 y 27.\nDispersión de price: El rango intercuartílico se mantiene entre 730,99 y 1.819,49 (mediana de 1.193,72), pero presenta puntos atípicos que llegan hasta 11.261,24.\nRango intercuartílico nulo de cpu_speed y rating: Debido a la alta concentración tras imputar los valores faltantes con el promedio, la distancia entre Q1 y Q3 se reduce a cero, aplastando la caja en una línea horizontal."
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#distribución-de-graphics",
+    "href": "Analisis_Exploratorio_de_Datos.html#distribución-de-graphics",
+    "title": "EDA",
+    "section": "Distribución de graphics",
+    "text": "Distribución de graphics\n\n\nCode\ndf |&gt;\n  mutate(tipo_gpu = if_else(graphics == 1, \"Dedicada (1)\", \"Integrada (0)\")) |&gt;\n  count(tipo_gpu) |&gt;\n  mutate(porcentaje = round(n / sum(n) * 100, 1)) |&gt;\n  ggplot(aes(x = tipo_gpu, y = n, fill = tipo_gpu)) +\n  geom_col(show.legend = FALSE, width = 0.45) +\n  geom_text(aes(label = paste0(n, \" (\", porcentaje, \"%)\")), vjust = -0.5, color = \"#ffffff\") +\n  scale_fill_manual(values = c(\"Dedicada (1)\" = \"#e74c3c\", \"Integrada (0)\" = \"#3498db\")) +\n  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +\n  labs(title = \"Distribución por Tipo de GPU\", x = \"Tipo de GPU\", y = \"Cantidad de laptops\") +\n  tema_eda\n\n\n\n\n\n\n\n\n\n\nConclusiones de distribución de graphics\n\nPredominio de integrados: De las 2.547 laptops analizadas, 2.106 equipos (82,7 %) cuentan con GPU integrada, mientras que solo 441 equipos (17,3 %) cuentan con placa dedicada.\nPerfil del catálogo: Esta proporción confirma que la oferta general de Amazon está orientada mayoritariamente a tareas de oficina, estudio y uso cotidiano, reservando las tarjetas dedicadas para un segmento específico de gaming y diseño."
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#análisis-de-frecuencia-de-price",
+    "href": "Analisis_Exploratorio_de_Datos.html#análisis-de-frecuencia-de-price",
+    "title": "EDA",
+    "section": "Análisis de frecuencia de price",
+    "text": "Análisis de frecuencia de price\nRegla de Sturges sobre la variable price construyendo intervalos exactos desde el mínimo (USD 57,99) hasta el máximo (USD 11.261,24).\n\n\nCode\nnum_intervalos &lt;- nclass.Sturges(df$price)\ncortes &lt;- seq(min(df$price), max(df$price), length.out = num_intervalos + 1)\nintervalos &lt;- cut(df$price, breaks = cortes, include.lowest = TRUE, right = FALSE, dig.lab = 10)\n\ntabla_frecuencias &lt;- df |&gt;\n  mutate(Clase = intervalos) |&gt;\n  group_by(Clase) |&gt;\n  summarise(Frecuencia_Absoluta = n()) |&gt;\n  mutate(\n    Frecuencia_Relativa = Frecuencia_Absoluta / sum(Frecuencia_Absoluta),\n    Frecuencia_Porcentual = Frecuencia_Relativa * 100,\n    Frecuencia_Acumulada = cumsum(Frecuencia_Absoluta)\n  )\n\nkable(tabla_frecuencias, digits = 2, caption = \"Tabla de Frecuencias Agrupadas - Precio (USD)\")\n\n\n\nTabla de Frecuencias Agrupadas - Precio (USD)\n\n\n\n\n\n\n\n\n\nClase\nFrecuencia_Absoluta\nFrecuencia_Relativa\nFrecuencia_Porcentual\nFrecuencia_Acumulada\n\n\n\n\n[57.99,919.7784615)\n925\n0.36\n36.32\n925\n\n\n[919.7784615,1781.566923)\n932\n0.37\n36.59\n1857\n\n\n[1781.566923,2643.355385)\n444\n0.17\n17.43\n2301\n\n\n[2643.355385,3505.143846)\n190\n0.07\n7.46\n2491\n\n\n[3505.143846,4366.932308)\n37\n0.01\n1.45\n2528\n\n\n[4366.932308,5228.720769)\n13\n0.01\n0.51\n2541\n\n\n[5228.720769,6090.509231)\n4\n0.00\n0.16\n2545\n\n\n[6952.297692,7814.086154)\n1\n0.00\n0.04\n2546\n\n\n[10399.45154,11261.24]\n1\n0.00\n0.04\n2547\n\n\n\n\n\n\nConclusiones de freceuncias de price\n\nAgrupamiento en 13 clases: Al aplicar la regla de Sturges, el recorrido completo de precios desde 57,99 hasta 11.261,24 queda dividido en 13 intervalos (~861,79 cada uno).\nConcentración en rangos bajos y medios: Más del 75 % del catálogo se concentra en los primeros tramos por debajo de los 1.820, donde la frecuencia absoluta alcanza sus valores máximos."
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#histograma-detallado-de-price",
+    "href": "Analisis_Exploratorio_de_Datos.html#histograma-detallado-de-price",
+    "title": "EDA",
+    "section": "Histograma detallado de price",
+    "text": "Histograma detallado de price\n\n\nCode\nggplot(df, aes(x = price)) +\n  geom_histogram(breaks = cortes, fill = \"#375a7f\", color = \"#222222\") +\n  geom_vline(aes(xintercept = median(price), color = \"Mediana\"), linewidth = 1, linetype = \"dashed\") +\n  geom_vline(aes(xintercept = mean(price), color = \"Media\"), linewidth = 1) +\n  scale_color_manual(name = \"Referencia\", values = c(\"Mediana\" = \"#00bc8c\", \"Media\" = \"#f39c12\")) +\n  labs(\n    title = \"Distribución de Precios de Laptops en Amazon (Intervalos de Sturges)\",\n    x = \"Precio (USD)\",\n    y = \"Cantidad de equipos\"\n  ) +\n  tema_eda\n\n\n\n\n\n\n\n\n\n\nConclusiones\n\nBrecha entre media y mediana: Las líneas verticales muestran cómo los equipos de gama alta desplazan la media de 1.382,95 casi 190 por encima de la mediana de 1.193,72, confirmando que la mediana es el indicador más representativo del precio típico de mercado."
+  },
+  {
+    "objectID": "Analisis_Exploratorio_de_Datos.html#correlaciones",
+    "href": "Analisis_Exploratorio_de_Datos.html#correlaciones",
+    "title": "EDA",
+    "section": "Correlaciones",
+    "text": "Correlaciones\nSe evalúa qué componentes influyen mas en el precio\n\n\nCode\nmatriz_cor &lt;- cor(df) |&gt; round(3)\nkable(matriz_cor, caption = \"Matriz de Correlación de Pearson\")\n\n\n\nMatriz de Correlación de Pearson\n\n\n\n\n\n\n\n\n\n\n\n\n\nscreen_size\nharddisk\nram\ngraphics\ncpu_speed\nrating\nprice\n\n\n\n\nscreen_size\n1.000\n0.268\n0.373\n0.290\n0.042\n0.021\n0.436\n\n\nharddisk\n0.268\n1.000\n0.445\n0.119\n-0.015\n-0.013\n0.383\n\n\nram\n0.373\n0.445\n1.000\n0.157\n-0.001\n-0.014\n0.557\n\n\ngraphics\n0.290\n0.119\n0.157\n1.000\n0.098\n-0.022\n0.259\n\n\ncpu_speed\n0.042\n-0.015\n-0.001\n0.098\n1.000\n-0.015\n0.062\n\n\nrating\n0.021\n-0.013\n-0.014\n-0.022\n-0.015\n1.000\n-0.020\n\n\nprice\n0.436\n0.383\n0.557\n0.259\n0.062\n-0.020\n1.000\n\n\n\n\n\n\nConclusiones\n\nPrincipales impulsores del precio: Al observar la fila/columna de price, los coeficientes positivos más altos corresponden a las especificaciones de memoria RAM, tarjeta gráfica dedicada y almacenamiento, confirmando que la capacidad de procesamiento gráfico y de memoria explican en mayor medida el aumento del precio.\nIndependencia de la calificación: La correlación cercana a cero entre rating y los demas componente demuestra que pagar un precio más elevado o adquirir mejor hardware no garantiza una mejor puntuación."
+  }
+]

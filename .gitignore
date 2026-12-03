@@ -41,7 +41,7 @@ vignettes/*.pdf
 .env
 
 # pkgdown site
-docs/
+#docs/
 
 # translation temp files
 po/*~
@@ -54,7 +54,7 @@ src/*.o
 src/*.so
 src/*.dll
 
-datos crudos/
-datos procesados/
+#datos crudos/
+#datos procesados/
 /.quarto/
 **/*.quarto_ipynb
