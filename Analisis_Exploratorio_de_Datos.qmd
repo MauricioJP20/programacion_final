@@ -129,14 +129,14 @@ ggplot(df_long, aes(x = valor)) +
 ggplot(df_long, aes(y = valor)) + 
   geom_boxplot(fill = "#00bc8c", color = "#eaeaea", outlier.color = "#f39c12", outlier.alpha = 0.6) + 
   facet_wrap(~variable, scales = "free") + 
-  labs(title = "Boxplots de var´s cuantitativas", y = "valor") +
+  labs(title = "Boxplots de variables cuantitativas", y = "valor") +
   tema_eda + 
   theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
 ```
 
 ###Conclusiones 
 
-* **Memoria y almacenamiento:** En ram, el 50 % central de los equipos se ubica entre **8 GB y 32 GB**, con bigotes que alcanzan los 64 GB y valores atípicos extremos en 96 y 128 GB. En harddisk, la caja abarca de **256 GB a 1.000 GB** (mediana en **512 GB**), destacando valores atípicos de hasta 8.000 GB.
+* **Memoria y almacenamiento:** En ram, el 50 % central de los equipos se ubica entre **8 GB y 32 GB**, con bigotes que alcanzan los 64 GB y valores atípicos extremos en 96 y 128 GB. En harddisk, la caja abarca de **256 GB a 1.000 GB**, destacando valores atípicos de hasta 8.000 GB.
 
 * **Screen_size:** La línea blanca de la mediana coincide exactamente con el borde superior (**15,6"**), mostrando que Q2 y Q3 valen lo mismo; por debajo aparecen valores de entre 10–11,6 y por encima 22 y 27.
 
@@ -168,7 +168,7 @@ df |>
 
 ### Conclusiones de distribución de graphics
 
-* **Predominio de integrados:** De las 2.547 laptops analizadas, 2.106 equipos (82,7 %) cuentan con GPU integrada, mientras que solo 441 equipos (17,3 %) cuentan con placa dedicada.
+* **Predominio de integrados:** De las 2.547 laptops analizadas, 1638 equipos (64.3 %) cuentan con GPU integrada, mientras que solo 909 equipos (35,7 %) cuentan con placa dedicada.
 
 * **Perfil del catálogo:** Esta proporción confirma que la oferta general de Amazon está orientada mayoritariamente a tareas de oficina, estudio y uso cotidiano, reservando las tarjetas dedicadas para un segmento específico de gaming y diseño.
 
@@ -186,7 +186,7 @@ df |>
 
 num_intervalos <- nclass.Sturges(df$price)
 cortes <- seq(min(df$price), max(df$price), length.out = num_intervalos + 1)
-intervalos <- cut(df$price, breaks = cortes, include.lowest = TRUE, right = FALSE, dig.lab = 10)
+intervalos <- cut(df$price, breaks = cortes, include.lowest = TRUE, right = FALSE, dig.lab = 5)
 
 tabla_frecuencias <- df |>
   mutate(Clase = intervalos) |>
@@ -194,11 +194,11 @@ tabla_frecuencias <- df |>
   summarise(Frecuencia_Absoluta = n()) |>
   mutate(
     Frecuencia_Relativa = Frecuencia_Absoluta / sum(Frecuencia_Absoluta),
-    Frecuencia_Porcentual = Frecuencia_Relativa * 100,
+    Acumulacion_Porcentual = cumsum(Frecuencia_Relativa) * 100,
     Frecuencia_Acumulada = cumsum(Frecuencia_Absoluta)
   )
 
-kable(tabla_frecuencias, digits = 2, caption = "Tabla de Frecuencias Agrupadas - Precio (USD)")
+kable(tabla_frecuencias, digits = 5, caption = "Tabla de Frecuencias Agrupadas - Precio (USD)")
 
 ```
 
