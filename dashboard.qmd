@@ -124,3 +124,29 @@ ggplot(dataset_long, aes(y = Valor)) +
   labs(y = "Valor") +
   theme_minimal()
 ```
+
+# Medidas y Frecuencias
+
+## Row
+
+### Column {width=50%}
+
+```{r}
+#| title: "Medidas de Posición"
+calcular_moda <- function(x) {
+  ux <- unique(x)
+  ux[which.max(tabulate(match(x, ux)))]
+}
+
+medidas_centrales <- sapply(dataset_cuanti, function(x) {
+  c(
+    Media = mean(x),
+    Mediana = median(x),
+    Moda = calcular_moda(x)
+  )
+})
+kable(t(medidas_centrales), digits = 2, caption = "Tendencia Central: Media, Mediana y Moda")
+
+cuartiles <- sapply(dataset_cuanti, function(x) quantile(x, probs = c(0.25, 0.50, 0.75)))
+kable(t(cuartiles), digits = 2, caption = "Cuartiles")
+```
